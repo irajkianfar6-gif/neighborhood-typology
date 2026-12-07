@@ -13,11 +13,36 @@ METHODOLOGY_VERSION = "algo.txt-2026"
 def _clip(x, lo, hi):
     return max(lo, min(hi, x))
 
+THRESHOLD_FILE_V2 = "threshold_registry_v2.json"
+THRESHOLD_FILE_V1 = "threshold_registry_v1.json"
+
+
+def load_thresholds(registries_dir, prefer=None):
+    """خواندن آستانه‌ها با انتخاب صریح نسخه.
+
+    پیش‌فرض v1 است، نه به این دلیل که درست‌تر است، بلکه چون خروجی pilot تأییدشده با v1 ساخته
+    شده و کلید بازتولیدپذیری باید با آن یکی بماند. مهاجرت به v2 با ARA_THRESHOLD_REGISTRY=v2
+    فعال می‌شود و پیش‌نیازش بازکالیبراسیون و تأیید کمیتهٔ روش‌شناسی است؛ تا آن زمان،
+    عوض‌کردن خاموش منبع حقیقت، خودِ بازتولیدپذیری را می‌شکند.
+    """
+    prefer = prefer or os.environ.get("ARA_THRESHOLD_REGISTRY", "v1").lower()
+    v2_path = os.path.join(registries_dir, THRESHOLD_FILE_V2)
+    if prefer == "v2" and os.path.exists(v2_path):
+        v2 = json.load(open(v2_path, encoding="utf-8"))
+        lu = {}
+        for code, spec in (v2.get("normative") or {}).items():
+            L, U = spec.get("critical"), spec.get("target")
+            direction = "inverse" if (L is not None and U is not None and L > U) else "positive"
+            lu[code] = {"L": L, "U": U, "direction": direction, "unit": spec.get("unit")}
+        return {"version": v2.get("version", "TH-v2"), "calibrated": bool(v2.get("calibrated")), "indicator_LU": lu}
+    return json.load(open(os.path.join(registries_dir, THRESHOLD_FILE_V1), encoding="utf-8"))
+
+
 class Engine:
     def __init__(self, registries_dir):
         self.dir = registries_dir
         self.weights = json.load(open(os.path.join(registries_dir,"weight_registry_v1.json"),encoding="utf-8"))
-        self.thresholds = json.load(open(os.path.join(registries_dir,"threshold_registry_v1.json"),encoding="utf-8"))
+        self.thresholds = load_thresholds(registries_dir)
         self.min_coverage = 0.5  # registry-defined; below -> INSUFFICIENT_COVERAGE
         self.versions = {"weight_set":self.weights["version"],"threshold_set":self.thresholds["version"],
                          "calculation_version":CALC_VERSION,"methodology_version":METHODOLOGY_VERSION}

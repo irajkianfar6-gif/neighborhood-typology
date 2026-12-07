@@ -25,6 +25,12 @@ import { type AreaGeom, bboxOf, distanceToGeomM, gridInside, haversineM, overpas
 import { type LayerCategory, type OsmLayer, overpass } from './osmLayers';
 import { WALK_M_PER_MIN, walkDistances } from './routing';
 import { computeN4, computeN5, computeR2, computeR5 } from './openData';
+import { assessOsmAdequacy, type OsmAdequacy } from './osmAdequacy';
+
+/** شاخص‌هایی که بدون نقشهٔ کامل OSM نباید عدد بدهند (نبود POI ≠ نبود خدمت) */
+export const POI_CODES = new Set(['P4', 'P5', 'N1', 'N2', 'R2', 'R3', 'C1', 'E2', 'R5']);
+/** شاخص‌هایی که مخرجشان سرانه/تراکم است و روی مرز بافری نقطه‌ای بی‌معنی‌اند */
+export const DENSITY_CODES = new Set(['C1', 'E2', 'N2', 'P1']);
 
 export type CityLayers = Partial<Record<LayerCategory, OsmLayer | null>>;
 
@@ -210,8 +216,10 @@ async function computeN3(entry: GazetteerEntry, opts: { offline?: boolean }): Pr
   if (!data) return missing('N3', 'µg/m³', 'دادهٔ هوا در کش نیست (آفلاین)', 'اجرای آنلاین', { lowerIsBetter: true });
   return {
     code: 'N3', raw: r1(data.mean), unit: 'µg/m³', source: 'CAMS global via Open-Meteo Air Quality API', sourceIds: ['open-meteo-air'],
-    channel: 'open_auto', tier: 'open_model', geographyLevel: 'district', observedAt: data.latest, fetchedAt: data.fetchedAt,
-    method: `میانگین PM2.5 ساعتی ${data.days} روز اخیر در مرکز محله (شبکهٔ مدل ~۱۱ کیلومتر؛ نه میانگین سالانه)`, methodQuality: 0.7,
+    channel: 'open_auto', tier: 'open_model', geographyLevel: 'city', observedAt: data.latest, fetchedAt: data.fetchedAt,
+    method: `میانگین PM2.5 ساعتی ${data.days} روز اخیر در مرکز محله (شبکهٔ مدل ~۱۱ کیلومتر؛ نه میانگین سالانه)`,
+    // تفکیک مدل CAMS از مرز محله درشت‌تر است؛ مقدار، بافت شهری است نه تمایز محله‌ای
+    methodQuality: 0.6, resolutionM: 11_000, areaKm2: entry.boundary.areaKm2,
     sampleAdequacy: Math.min(1, data.days / 365), cadence: 'daily', lowerIsBetter: true,
     nextAction: 'برای سطح official: ایستگاه‌های پایش aqms.doe.ir / air.tehran.ir با درون‌یابی IDW جمعیت‌وزن‌دار',
   };
@@ -244,6 +252,45 @@ async function computeN1(ctx: NeighborhoodContext, parks: OsmLayer | null | unde
     methodQuality: 0.75 * weightQuality(ctx), sampleAdequacy: Math.min(1, ctx.gridOrigins.length / 4), cadence: 'monthly',
     details: { parks: big.length, cells },
   };
+}
+
+/** کفایت نقشهٔ OSM این محله از روی همان لایه‌ها و گراف P2 (بدون منبع جدید) */
+export function adequacyOf(entry: GazetteerEntry, layers: CityLayers, values: DocumentedValue[]): OsmAdequacy {
+  const p2 = values.find((v) => v.code === 'P2');
+  const totalKm = p2?.details?.totalKm;
+  const largestKm = p2?.details?.largestKm;
+  const network = typeof totalKm === 'number'
+    ? { totalKm, largestComponentKm: typeof largestKm === 'number' ? largestKm : 0 }
+    : null;
+  return assessOsmAdequacy({ areaKm2: entry.boundary.areaKm2, layers, network });
+}
+
+/**
+ * دو دروازهٔ پیش از امتیازدهی:
+ *  ۱) مرز بافری نقطه‌ای → شاخص سرانه/تراکم رد می‌شود (مخرج ساختگی است)
+ *  ۲) نقشهٔ OSM ناکافی → شاخص مبتنی بر POI رد می‌شود (نبود نگارش ≠ نبود خدمت)
+ * در هر دو حالت raw=null می‌شود تا هیچ صفری وارد توزیع مرجع نشود.
+ */
+export function applyMapGates(entry: GazetteerEntry, values: DocumentedValue[], adequacy: OsmAdequacy): DocumentedValue[] {
+  return values.map((v) => {
+    if (entry.boundary.isProxy && DENSITY_CODES.has(v.code) && v.raw !== null) {
+      return {
+        ...v, raw: null, numerator: null, denominator: null, sampleAdequacy: 0, methodQuality: 0,
+        missingReason: 'PROXY_BOUNDARY — مرز بافر نقطه‌ای است؛ مخرج سرانه/تراکم معتبر نیست',
+        nextAction: 'تأمین مرز رسمی یا osm_admin برای این محله',
+        details: { ...v.details, boundaryIsProxy: true },
+      };
+    }
+    if (!adequacy.passed && POI_CODES.has(v.code) && v.raw !== null) {
+      return {
+        ...v, raw: null, numerator: null, denominator: null, sampleAdequacy: 0, methodQuality: 0,
+        missingReason: adequacy.reason,
+        nextAction: 'تکمیل نقشهٔ OSM محله یا بارگذاری لایهٔ رسمی خدمات (health.csv / municipality.csv)',
+        details: { ...v.details, osmAdequacy: adequacy },
+      };
+    }
+    return v;
+  });
 }
 
 export async function computeOpenIndicators(entry: GazetteerEntry, ctx: NeighborhoodContext, layers: CityLayers, opts: { offline?: boolean; useKernel?: boolean; skipNetwork?: boolean; skipAir?: boolean } = {}): Promise<DocumentedValue[]> {
@@ -294,5 +341,6 @@ export async function computeOpenIndicators(entry: GazetteerEntry, ctx: Neighbor
   const n5 = await computeN5(entry, ctx, useKernel, n4);
   const r2 = computeR2(ctx, layers.commerce);
   const r5 = computeR5(entry, ctx);
-  return [p2, p4, p5, n1, n2, n3, n4.value, n5, r1v, r2, r3, c1, e2, r5];
+  const values = [p2, p4, p5, n1, n2, n3, n4.value, n5, r1v, r2, r3, c1, e2, r5];
+  return applyMapGates(entry, values, adequacyOf(entry, layers, values));
 }

@@ -15,7 +15,8 @@ import { reliabilityWeights } from './reliability';
 import { thresholdRegistry } from './normalize';
 import type { ScoredValue } from './types';
 
-export type PublicationLevel = 'PUBLISHABLE' | 'PROVISIONAL' | 'INSUFFICIENT';
+/** OPEN_CORE سطح مستقل محصول باز است (نه نرم‌شدن این دروازه)؛ دروازهٔ آن در openCoreGate.ts */
+export type PublicationLevel = 'PUBLISHABLE' | 'PROVISIONAL' | 'OPEN_CORE' | 'INSUFFICIENT';
 export const CAPITAL_KEYS: CapitalKey[] = ['H', 'S', 'E', 'P', 'N', 'C', 'G', 'R'];
 export const RELIABLE = 0.6;
 export const USABLE = 0.4;
@@ -113,7 +114,9 @@ export function evaluatePublication(input: GateInput): GateResult {
     [proxyShare <= 0.1, `سهم پروکسی ${(proxyShare * 100).toFixed(0)}% بیش از ۱۰٪`],
     [input.boundaryTier === 'official', `مرز ${input.boundaryTier} است، نه رسمی`],
     [input.surveyAdequacy === 'ADEQUATE' && (input.surveyAlpha ?? 0) >= 0.7, 'پیمایش ادراکی کافی (n≥۳۸۴، α≥۰٫۷) نیست'],
-    [calibrated, 'آستانه‌ها و وزن‌ها هنوز کالیبره و تأیید کمیتهٔ روش‌شناسی نشده‌اند'],
+    [calibrated,
+      'آستانه و وزن کالیبره نشده است. تغییر دستی calibrated در رجیستری ممنوع است؛ '
+      + 'کالیبراسیون باید از خروجی scripts/calibrate_thresholds.ts با صورت‌جلسهٔ کمیتهٔ روش‌شناسی بیاید.'],
   ];
   if (pubChecks.every(([ok]) => ok)) level = 'PUBLISHABLE';
   else if (usable / total >= 0.5 && allCap1) {

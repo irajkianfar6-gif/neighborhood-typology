@@ -30,6 +30,10 @@ jobs:
         run: npm run test:typology
         env:
           ARA_SCHEDULER_ENABLED: "0"
+      - name: Methodology gates (map adequacy, reference n, spatial fit, open-core)
+        run: npm run test:methodology
+        env:
+          ARA_SCHEDULER_ENABLED: "0"
       - name: Neighborhood pipeline / no-fabrication tests
         run: npm run test:neighborhood
         env:

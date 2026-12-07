@@ -23,6 +23,10 @@ export interface DocumentedValue {
   methodQuality: number;
   /** کفایت نمونه/پوشش ۰..۱ (n/384، valid_fraction، ...) */
   sampleAdequacy: number;
+  /** تفکیک مکانی منبع (متر)؛ برای رستر و مدل شبکه‌ای — مبنای سنجش تناسب مکانی */
+  resolutionM?: number | null;
+  /** مساحت واحد تحلیل (km²)؛ پیش‌فرض مساحت مرز محله */
+  areaKm2?: number | null;
   cadence: 'realtime' | 'hourly' | 'daily' | 'monthly' | 'quarterly' | 'annual' | 'census' | 'static';
   missingReason?: string;
   nextAction?: string;

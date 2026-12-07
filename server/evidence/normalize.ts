@@ -19,7 +19,16 @@ interface ThresholdRegistry {
   percentile: string[];
   percent_scale_passthrough: string[];
   winsorize: [number, number];
+  /** حداقل اندازهٔ توزیع مرجع برای امتیاز صدکی (پیش‌فرض ۵۰) */
+  minReferenceN?: number;
 }
+
+/**
+ * حداقل تعداد محله در توزیع مرجع برای امتیاز صدکی.
+ * با n=۲۰ هر محله دست‌کم ۲٫۵ واحد صدک پرش دارد و winsorize روی ۲۰ نقطه عملاً چیزی نمی‌بُرد؛
+ * زیر این آستانه امتیاز صادر نمی‌شود و دلیل REFERENCE_TOO_SMALL ثبت می‌شود.
+ */
+export const MIN_REFERENCE_N = 50;
 export interface ReferenceDistribution {
   version: string; citySlug: string; cityFa: string; builtAt: string; neighborhoods: number;
   indicators: Record<string, { n: number; values: number[]; unit: string; lowerIsBetter?: boolean; observedAt?: string | null }>;
@@ -73,11 +82,12 @@ export function scoreValue(v: DocumentedValue, citySlug: string): ScoreResult {
   const ref = loadReference(citySlug);
   let dist: { values: number[]; version?: string } | undefined = ref?.indicators[v.code];
   let distVersion = ref?.version;
-  if ((!dist || dist.values.length < 20) && v.channel === 'contract') {
+  const minN = reg.minReferenceN ?? MIN_REFERENCE_N;
+  if ((!dist || dist.values.length < minN) && v.channel === 'contract') {
     const live = approvedCityDistribution(citySlug, v.code);
-    if (live.values.length >= 20) { dist = { values: live.values }; distVersion = `contract-live-${citySlug}-${live.newest ?? 'na'}-n${live.neighborhoods}`; }
+    if (live.values.length >= minN) { dist = { values: live.values }; distVersion = `contract-live-${citySlug}-${live.newest ?? 'na'}-n${live.neighborhoods}`; }
   }
-  const pct = dist && dist.values.length >= 20 ? percentileOf(v.raw, dist.values, reg.winsorize) : null;
+  const pct = dist && dist.values.length >= minN ? percentileOf(v.raw, dist.values, reg.winsorize) : null;
   const pctGood = pct === null ? null : (v.lowerIsBetter ? 100 - pct : pct);
   const round = (x: number) => Math.round(x * 10) / 10;
   // پرسشنامهٔ سفارشی: امتیاز از پیش جهت‌دار ۰..۱۰۰ (۱۰۰ = وضعیت مطلوب) طبق نگاشت تعریف‌شده
@@ -90,7 +100,7 @@ export function scoreValue(v: DocumentedValue, citySlug: string): ScoreResult {
   // لایهٔ محله‌ای با تعریف متفاوت از استاندارد هنجاری (مثلاً H1 «دانشگاهی از کل جمعیت»): امتیاز نسبی = صدک در همان لایه
   if ((v.details as { scoring?: string } | undefined)?.scoring === 'layer_percentile') {
     const ld = layerDistribution(v.code, v.unit);
-    if (ld && ld.values.length >= 20) {
+    if (ld && ld.values.length >= minN) {
       const p = percentileOf(v.raw, ld.values, reg.winsorize);
       const good = round(v.lowerIsBetter ? 100 - p : p);
       return { score: good, method: 'percentile', ref: ld.ref, percentile: good };

@@ -161,7 +161,15 @@ def _bbox_quadkey_prefixes(bbox, z: int = 10) -> list[str]:
     return sorted(out)
 
 
-def fetch_ookla(bbox, out_dir: str, max_back_quarters: int = 8) -> dict:
+# عقب‌گرد زیاد = مقایسهٔ بین‌شهری بین دوره‌های متفاوت. حداکثر نیم سال، و فقط کاشی با نمونهٔ کافی.
+OOKLA_MAX_BACK_QUARTERS = 2
+OOKLA_MIN_TILES = 3
+OOKLA_MIN_TESTS_PER_TILE = 20
+OOKLA_MIN_DEVICES_PER_TILE = 5
+
+
+def fetch_ookla(bbox, out_dir: str, max_back_quarters: int = OOKLA_MAX_BACK_QUARTERS, pinned: str | None = None) -> dict:
+    """pinned: فصل ثابت «YYYY-Qn» از snapshot اجرا؛ در این حالت هیچ عقب‌گردی انجام نمی‌شود."""
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
     from pyarrow import fs
@@ -170,7 +178,12 @@ def fetch_ookla(bbox, out_dir: str, max_back_quarters: int = 8) -> dict:
     today = dt.date.today()
     result = {}
     for kind in ("fixed", "mobile"):
-        y, q = today.year, (today.month - 1) // 3 + 1
+        if pinned:
+            py, pqtr = pinned.split("-")
+            y, q = int(py), int(pqtr.lstrip("Qq"))
+            max_back_quarters = 0
+        else:
+            y, q = today.year, (today.month - 1) // 3 + 1
         done = False
         for _ in range(max_back_quarters + 1):
             key = f"ookla-open-data/parquet/performance/type={kind}/year={y}/quarter={q}/{y}-{(q - 1) * 3 + 1:02d}-01_performance_{kind}_tiles.parquet"
@@ -192,8 +205,17 @@ def fetch_ookla(bbox, out_dir: str, max_back_quarters: int = 8) -> dict:
                         mask = m if mask is None else pc.or_(mask, m)
                     tb = tb.filter(mask)
                     rows = tb.to_pylist()
+                rows = [r for r in rows
+                        if (r.get("tests") or 0) >= OOKLA_MIN_TESTS_PER_TILE
+                        and (r.get("devices") or 0) >= OOKLA_MIN_DEVICES_PER_TILE]
+                if rows and len(rows) < OOKLA_MIN_TILES:
+                    log(f"  ookla {kind} {y}-Q{q}: فقط {len(rows)} کاشی واجد شرط "
+                        f"(حداقل {OOKLA_MIN_TESTS_PER_TILE} تست و {OOKLA_MIN_DEVICES_PER_TILE} دستگاه، {OOKLA_MIN_TILES} کاشی)")
+                    rows = []
                 if rows:
                     out = {"source": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)",
+                           "license": "CC BY-NC-SA 4.0 — استفادهٔ تجاری مجاز نیست", "commercialUseAllowed": False,
+                           "minTestsPerTile": OOKLA_MIN_TESTS_PER_TILE, "minDevicesPerTile": OOKLA_MIN_DEVICES_PER_TILE,
                            "type": kind, "quarter": f"{y}-Q{q}", "periodStart": f"{y}-{(q - 1) * 3 + 1:02d}-01",
                            "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "zoom": 16,
                            "tiles": [{"q": r["quadkey"], "d": r["avg_d_kbps"], "u": r["avg_u_kbps"], "lat": r["avg_lat_ms"], "tests": r["tests"], "devices": r["devices"]} for r in rows]}
@@ -209,7 +231,8 @@ def fetch_ookla(bbox, out_dir: str, max_back_quarters: int = 8) -> dict:
             if q == 0:
                 y, q = y - 1, 4
         if not done:
-            result[kind] = {"error": "در ۸ فصل اخیر داده‌ای برای این محدوده یافت نشد"}
+            result[kind] = {"error": f"در {max_back_quarters + 1} فصل اخیر دادهٔ واجد شرط برای این محدوده یافت نشد"
+                            if not pinned else f"فصل قفل‌شدهٔ {pinned} دادهٔ واجد شرط ندارد"}
     return result
 
 
@@ -219,6 +242,7 @@ def main(argv=None) -> int:
     ap.add_argument("--bbox", required=True, help="west,south,east,north")
     ap.add_argument("--out", required=True, help="server data dir")
     ap.add_argument("--only", default="faults,flood,worldcover,slope,ookla")
+    ap.add_argument("--pin-quarter", default=None, help="فصل قفل‌شدهٔ Ookla به شکل YYYY-Qn؛ بدون عقب‌گرد")
     a = ap.parse_args(argv)
     bbox = [float(x) for x in a.bbox.split(",")]
     only = set(a.only.split(","))
@@ -229,7 +253,7 @@ def main(argv=None) -> int:
         "flood": lambda: clip_remote([JRC_URL.format(name=n) for n in jrc_tile_names(bbox)], bbox, os.path.join(rdir, f"jrc_flood__{a.city}.tif")),
         "worldcover": lambda: clip_remote([WORLDCOVER_URL.format(tile=t) for t in tiles_3deg(bbox)], bbox, os.path.join(rdir, f"worldcover__{a.city}.tif")),
         "slope": lambda: build_slope(bbox, os.path.join(rdir, f"slope__{a.city}.tif")),
-        "ookla": lambda: fetch_ookla(bbox, vdir),
+        "ookla": lambda: fetch_ookla(bbox, vdir, pinned=a.pin_quarter),
     }
     failures = 0
     for name, fn in steps.items():

@@ -33,6 +33,23 @@ export function reliabilityWeights(): ReliabilityWeights {
   return weights;
 }
 
+/**
+ * تناسب تفکیک داده با مساحت واحد تحلیل: چند پیکسل مستقل داخل مرز می‌افتد؟
+ * رستر ۱۰ متری در محلهٔ ۰٫۵ کیلومترمربعی هزاران پیکسل دارد (fit=1)، ولی مدل ۴۰ کیلومتری
+ * حتی یک پیکسل مستقل ندارد (fit=0) و نباید به‌عنوان شاخص محله‌ای امتیاز بگیرد.
+ */
+export function spatialFit(resolutionM: number | null | undefined, areaKm2: number | null | undefined): number {
+  if (resolutionM === null || resolutionM === undefined) return 1; // دادهٔ برداری/بدون رستر
+  if (!Number.isFinite(resolutionM) || resolutionM <= 0) return 1;
+  if (!areaKm2 || !Number.isFinite(areaKm2) || areaKm2 <= 0) return 1;
+  const pixels = (areaKm2 * 1e6) / resolutionM ** 2;
+  if (pixels >= 100) return 1;
+  if (pixels >= 25) return 0.8;
+  if (pixels >= 9) return 0.5;
+  if (pixels >= 4) return 0.25;
+  return 0;
+}
+
 export function freshness(v: Pick<DocumentedValue, 'observedAt' | 'observedAtUnknown' | 'cadence'>, now = Date.now()): number {
   if (!v.observedAt || v.observedAtUnknown) return 0;
   const ageDays = (now - Date.parse(v.observedAt)) / 86_400_000;
@@ -53,14 +70,15 @@ export function convergence(scores: Array<number | null>): { C: number; conflict
 export function computeReliability(v: DocumentedValue, C = 0.5, now = Date.now()): { reliability: number; parts: { T: number; S: number; F: number; N: number; C: number } } {
   if (v.raw === null) return { reliability: 0, parts: { T: 0, S: 0, F: 0, N: 0, C: 0 } };
   const w = reliabilityWeights();
+  const fit = spatialFit(v.resolutionM ?? null, v.areaKm2 ?? null);
   const parts = {
     T: TIER_SCORE[v.tier] * Math.max(0, Math.min(1, v.methodQuality)),
-    S: SPATIAL_SCORE[v.geographyLevel],
+    S: SPATIAL_SCORE[v.geographyLevel] * fit,
     F: freshness(v, now),
     N: Math.max(0, Math.min(1, v.sampleAdequacy)),
     C,
   };
-  // دادهٔ استانی/ملی هرگز وارد امتیاز محله نمی‌شود
+  // دادهٔ استانی/ملی یا رستری که حتی یک پیکسل مستقل در مرز ندارد، هرگز وارد امتیاز محله نمی‌شود
   if (parts.S === 0) return { reliability: 0, parts };
   const r = w.T * parts.T + w.S * parts.S + w.F * parts.F + w.N * parts.N + w.C * parts.C;
   return { reliability: Math.round(r * 1000) / 1000, parts: Object.fromEntries(Object.entries(parts).map(([k, x]) => [k, Math.round(x * 1000) / 1000])) as typeof parts };

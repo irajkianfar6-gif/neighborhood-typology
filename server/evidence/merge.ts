@@ -7,14 +7,33 @@
 import { computeReliability, convergence } from './reliability';
 import { scoreValue } from './normalize';
 import type { DocumentedValue, EvidenceTier, ScoredValue } from './types';
+import { acquisitionOf } from '../../src/algorithm/indicatorAcquisition';
 
 export const PERCEPTUAL_CODES = new Set(['S1', 'S2', 'S3', 'C3', 'P3']);
+/** کانال‌هایی که به‌طور خودکار از دادهٔ باز پر می‌شوند */
+export const OPEN_CHANNELS = new Set<DocumentedValue['channel']>(['open_auto', 'satellite']);
+
+/**
+ * آیا کانال باز اجازهٔ پرکردن این شاخص را دارد؟
+ *  - survey_only / field_only: هرگز؛ نه OSM، نه ماهواره، نه دادهٔ باز خودکار
+ *  - contract_only: فقط برآورد مدل‌شده از بستهٔ رسمی (tier=open_model)، نه اندازه‌گیری مستقیم وب
+ *  - open_internet / open_proxy: بله
+ */
+export function openChannelMayFill(code: string, tier: EvidenceTier): boolean {
+  const spec = acquisitionOf(code);
+  if (!spec) return false;
+  if (spec.path === 'survey_only' || spec.path === 'field_only') return false;
+  if (spec.path === 'contract_only') return tier === 'open_model';
+  return true;
+}
 const TIER_RANK: Record<EvidenceTier, number> = { contract: 0, official: 0, survey: 1, field: 1, expert: 2, open_measured: 3, open_model: 4, proxy: 5 };
 
 export function mergeDocumentedValues(all: DocumentedValue[], citySlug: string, now = Date.now()): Map<string, ScoredValue> {
   const byCode = new Map<string, DocumentedValue[]>();
   for (const v of all) {
     if (PERCEPTUAL_CODES.has(v.code) && !['survey', 'field', 'contract'].includes(v.channel)) continue;
+    // کانال باز حق پرکردن شاخصی را ندارد که مسیر گردآوری‌اش پیمایش/میدان است (indicatorAcquisition.ts)
+    if (OPEN_CHANNELS.has(v.channel) && !openChannelMayFill(v.code, v.tier)) continue;
     if (v.geographyLevel === 'province' || v.geographyLevel === 'national') continue; // بنچمارک، نه امتیاز
     byCode.set(v.code, [...(byCode.get(v.code) ?? []), v]);
   }

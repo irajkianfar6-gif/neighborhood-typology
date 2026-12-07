@@ -69,11 +69,14 @@ export function createNeighborhoodRouter(): Router {
 
   // ---------- Analyze ----------
   router.post('/neighborhoods/analyze', asyncRoute(async (req, res) => {
-    const body = (req.body ?? {}) as { name?: string; city?: string; neighborhoodId?: string; asOf?: string; purpose?: 'baseline' | 'monitoring' | 'intervention_priority' };
+    const body = (req.body ?? {}) as { name?: string; city?: string; neighborhoodId?: string; asOf?: string; purpose?: 'baseline' | 'monitoring' | 'intervention_priority'; mode?: 'full' | 'open_core' };
     if (!body.name && !body.neighborhoodId) { fail(res, 400, 'INVALID_INPUT', 'name یا neighborhoodId لازم است'); return; }
     if (body.asOf && !/^\d{4}-\d{2}-\d{2}$/.test(body.asOf)) { fail(res, 400, 'INVALID_INPUT', 'asOf باید YYYY-MM-DD باشد'); return; }
-    const result = await analyzeByName({ name: body.name, city: body.city, neighborhoodId: body.neighborhoodId, asOf: body.asOf, purpose: body.purpose });
+    if (body.mode && body.mode !== 'full' && body.mode !== 'open_core') { fail(res, 400, 'INVALID_INPUT', 'mode فقط full یا open_core'); return; }
+    const result = await analyzeByName({ name: body.name, city: body.city, neighborhoodId: body.neighborhoodId, asOf: body.asOf, purpose: body.purpose, mode: body.mode });
     if (result.status === 'NOT_FOUND') { fail(res, 404, 'NOT_FOUND', 'محله‌ای با این نام در گزتیر یافت نشد', result); return; }
+    // کارت OPEN-CORE طرح متفاوتی دارد (بدون ۸ سرمایه) و در مسیر ذخیرهٔ کارت کامل و pg ذخیره نمی‌شود
+    if ('openCard' in result) { ok(res, { status: result.status, card: result.openCard, openGate: result.openGate }); return; }
     if (!('card' in result)) { ok(res, result); return; }
     fs.writeFileSync(cardFile(result.card.neighborhood.neighborhoodId), JSON.stringify(result));
     const entry = getNeighborhood(result.card.neighborhood.neighborhoodId);
