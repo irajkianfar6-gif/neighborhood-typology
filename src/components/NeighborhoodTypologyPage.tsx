@@ -466,7 +466,7 @@ export default function NeighborhoodTypologyPage({ onOpenGeoportal }: Neighborho
           candidate_id: nextCandidates[0].candidate_id,
           boundary_geojson: automaticBoundary,
           source: selectedBoundarySource,
-          version: selectedSearchLocation?.boundary_quality ? `mahalat-${selectedSearchLocation.boundary_quality}-2026-08-19` : form.optional_boundary_geojson ? `map-or-upload-${new Date().toISOString().slice(0, 10)}` : 'local-place-point-buffer-v1',
+          version: selectedSearchLocation?.boundary_quality === 'provisional' ? 'derived-voronoi-v1' : selectedSearchLocation?.boundary_quality ? `mahalat-${selectedSearchLocation.boundary_quality}-2026-08-19` : form.optional_boundary_geojson ? `map-or-upload-${new Date().toISOString().slice(0, 10)}` : 'local-place-point-buffer-v1',
         });
         setRun(confirmed);
         setNotice(form.optional_boundary_geojson ? 'موقعیت و مرز انتخابی ثبت شد؛ مرحله تأیید تکراری حذف شد.' : 'موقعیت ثبت شد و مرز موقت محلی برای ادامه ساخته شد؛ اعتماد این مرز در گزارش با سطح پایین‌تر ثبت می‌شود.');
@@ -759,7 +759,7 @@ export default function NeighborhoodTypologyPage({ onOpenGeoportal }: Neighborho
                     <span className="pr-8 text-xs font-black text-ink-900">{candidate.canonical_name}</span>
                     <span className="mt-1 text-[10px] font-bold text-ink-500">{candidate.province}، {candidate.city_or_county}</span>
                     <span className="mt-4 flex w-full items-center justify-between border-t border-line pt-3 text-[9px] font-bold text-ink-500"><span>اعتماد تطبیق</span><strong className="text-brand-800">{percent(candidate.confidence)}</strong></span>
-                          <span className="mt-2 flex w-full items-center justify-between text-[9px] font-bold text-ink-400"><span>{candidate.source}</span><span>{candidate.boundary_available ? (candidate.boundary_quality === 'provisional' ? 'مرز موقت محلی' : 'مرز موجود') : 'مرز نیازمند تأیید'}</span></span>
+                          <span className="mt-2 flex w-full items-center justify-between text-[9px] font-bold text-ink-400"><span>{candidate.source}</span><span>{candidate.boundary_available ? (candidate.boundary_quality === 'provisional' ? 'مرز مشتق (پروکسی)' : 'مرز موجود') : 'مرز نیازمند تأیید'}</span></span>
                     <span className="mt-1 text-[8px] font-mono text-ink-300" dir="ltr">{centerText(candidate.center)}</span>
                   </button>
                 );

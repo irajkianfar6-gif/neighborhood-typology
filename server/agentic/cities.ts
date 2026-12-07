@@ -73,7 +73,7 @@ export function cityReadiness(city: string): CityReadiness {
   const proxyShare = es.length ? proxy / es.length : 0, districtCoverage = es.length ? dn.length / es.length : 0;
   const next: string[] = [];
   if (!es.length) next.push('لایهٔ محلات شهر را با scripts/onboard-city.ts از GeoJSON رسمی یا OSM بسازید');
-  if (es.length && proxyShare > 0.2) next.push(`${proxy} محله فقط نقطه دارد (مرز تقریبی)؛ مرز رسمی شهرداری را بارگذاری کنید`);
+  if (es.length && proxyShare > 0.2) next.push(`${proxy} محله مرز تقریبی/مشتق دارد (پروکسی)؛ مرز رسمی شهرداری را بارگذاری کنید`);
   if (es.length && districtCoverage < 0.8) next.push('شمارهٔ منطقهٔ شهرداری برای همهٔ محله‌ها ثبت نشده؛ تطبیق داده‌های سطح منطقه ممکن نیست');
   if (!(p?.officialDomains.length)) next.push(`نمایهٔ شهر (data/cities/${slug}.json) با دامنه‌های رسمی شهرداری و استانداری بسازید`);
   if (es.length && !withData) next.push('هنوز دادهٔ تأییدشده‌ای برای محله‌های این شهر نیست؛ از پژوهش خودکار یا قرارداد داده شروع کنید');

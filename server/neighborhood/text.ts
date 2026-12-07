@@ -60,7 +60,7 @@ const CITY_SLUGS: Record<string, string> = {
   'یزد': 'yazd', 'کرمان': 'kerman', 'اراک': 'arak', 'همدان': 'hamedan', 'زنجان': 'zanjan', 'اردبیل': 'ardabil', 'ارومیه': 'urmia',
   'ساری': 'sari', 'گرگان': 'gorgan', 'قزوین': 'qazvin', 'بندرعباس': 'bandarabbas', 'زاهدان': 'zahedan', 'خرم آباد': 'khorramabad',
   'سنندج': 'sanandaj', 'بوشهر': 'bushehr', 'سمنان': 'semnan', 'بجنورد': 'bojnurd', 'بیرجند': 'birjand', 'شهرکرد': 'shahrekord',
-  'یاسوج': 'yasuj', 'ایلام': 'ilam', 'کاشان': 'kashan', 'قدس': 'qods', 'اسلامشهر': 'eslamshahr',
+  'یاسوج': 'yasuj', 'ایلام': 'ilam', 'کاشان': 'kashan', 'قدس': 'qods', 'اسلامشهر': 'eslamshahr', 'خمین': 'khomein',
 };
 export function citySlug(cityFa: string): string {
   const n = normalizeFa(cityFa);

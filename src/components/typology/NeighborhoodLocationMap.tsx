@@ -69,12 +69,21 @@ export default function NeighborhoodLocationMap({ candidates, selectedCandidate,
     boundariesRef.current?.remove();
     if (!boundaries.length) return;
     const layer = L.geoJSON(boundaries as unknown as GeoJSON.GeoJsonObject[], {
-      style: (feature) => ({
-        color: feature?.properties?.boundary_quality === 'authoritative' ? '#0D9488' : '#2563EB',
-        weight: selectedCandidate && feature?.properties?.candidate_id === selectedCandidate ? 3 : 1,
-        fillColor: feature?.properties?.boundary_quality === 'authoritative' ? '#5FB485' : '#60A5FA',
-        fillOpacity: selectedCandidate && feature?.properties?.candidate_id === selectedCandidate ? 0.42 : 0.12,
-      }),
+      style: (feature) => {
+        const quality = feature?.properties?.boundary_quality;
+        const tone = quality === 'authoritative'
+          ? { color: '#0D9488', fill: '#5FB485' }
+          : quality === 'provisional'
+            ? { color: '#B45309', fill: '#F59E0B' }
+            : { color: '#2563EB', fill: '#60A5FA' };
+        return {
+          color: tone.color,
+          weight: selectedCandidate && feature?.properties?.candidate_id === selectedCandidate ? 3 : 1,
+          dashArray: quality === 'provisional' ? '6 4' : undefined,
+          fillColor: tone.fill,
+          fillOpacity: selectedCandidate && feature?.properties?.candidate_id === selectedCandidate ? 0.42 : 0.12,
+        };
+      },
       onEachFeature: (feature, featureLayer) => {
         const props = { ...(feature.properties as LocationCandidate), boundary_available: true, boundary_geojson: feature.geometry as unknown as Record<string, unknown> };
         featureLayer.bindTooltip(`<strong>${props.canonical_name ?? 'محله'}</strong><br/><span>${props.city_or_county ?? ''}، ${props.province ?? ''}</span>`, { sticky: true, direction: 'top' });

@@ -187,22 +187,23 @@ function loadLocalNeighborhoods(): LocalNeighborhood[] {
         const centerLng = Number(properties.centroid_lon);
         if (!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) continue;
         const hasAreaBoundary = geometry.type === 'Polygon' || geometry.type === 'MultiPolygon';
+        const derivedBoundary = properties.is_proxy === true || String(properties.boundary_tier ?? '') === 'derived';
         rows.push({
           candidate_id: candidateId,
           canonical_name: name,
           alternative_names: [String(properties.name_en ?? ''), String(properties.name_latin ?? '')].filter(Boolean),
           province: String(properties.province_fa ?? (cityKey === 'tehran' ? 'استان تهران' : 'استان البرز')),
-          province_id: cityKey === 'tehran' ? 'IR007' : 'IR030',
+          province_id: cityKey === 'tehran' ? 'IR007' : cityKey === 'karaj' ? 'IR030' : (properties.province_id ? String(properties.province_id) : undefined),
           city_or_county: city,
           settlement_type: 'urban',
           confidence: official ? 0.99 : 0.9,
-          source: official ? 'TEHRAN_MUNICIPAL_OFFICIAL' : hasAreaBoundary ? 'KARAJ_OSM_NEIGHBORHOODS' : 'KARAJ_LOCAL_NEIGHBORHOOD_POINT',
+          source: official ? 'TEHRAN_MUNICIPAL_OFFICIAL' : hasAreaBoundary ? 'OSM_NEIGHBORHOOD_POLYGON' : 'OSM_NEIGHBORHOOD_POINT',
           center: { lat: centerLat, lng: centerLng },
           boundary_available: hasAreaBoundary,
           boundary_geojson: hasAreaBoundary ? geometry : null,
-          boundary_quality: official ? 'authoritative' : hasAreaBoundary ? 'confirmed_osm' : undefined,
+          boundary_quality: official ? 'authoritative' : derivedBoundary ? 'provisional' : hasAreaBoundary ? 'confirmed_osm' : undefined,
           administrative_id: String(properties.within_municipal_code ?? properties.osm_id ?? ''),
-          match_reason: official ? 'مرز رسمی شهرداری تهران' : hasAreaBoundary ? 'مرز محله از داده مکانی کرج' : 'نقطه معتبر محله در داده مکانی کرج؛ فاقد Polygon',
+          match_reason: official ? 'مرز رسمی شهرداری تهران' : derivedBoundary ? 'مرز مشتق (پروکسی) محله؛ نیازمند تأیید مرز رسمی' : hasAreaBoundary ? 'مرز محله از داده مکانی محلی' : 'نقطه معتبر محله در داده مکانی محلی؛ فاقد Polygon',
           geometry,
           municipality_region: Number.isFinite(Number(properties.mantaqe)) ? Number(properties.mantaqe) : undefined,
           municipality_region_name: String(properties.mantaqe_name_fa ?? ''),
@@ -446,7 +447,7 @@ export function nearbyLocationCatalog(lat: number, lng: number, limit = 12): Loc
     .map(({ row, distance }, index) => ({
       ...row,
       confidence: Number(Math.max(0.72, Math.min(0.9, 0.9 - Math.sqrt(distance) * 4 - index * 0.01)).toFixed(2)),
-      match_reason: index === 0 ? 'نزدیک‌ترین نقطه معتبر محله در داده مکانی کرج؛ فاقد Polygon' : 'نقطه محله مجاور در داده مکانی کرج؛ فاقد Polygon',
+      match_reason: index === 0 ? 'نزدیک‌ترین نقطه معتبر محله در داده مکانی محلی؛ فاقد Polygon' : 'نقطه محله مجاور در داده مکانی محلی؛ فاقد Polygon',
     }));
   const nationalPlaces = PBF_PLACE_INDEX
     .map((place) => ({ place, distance: (Number(place.c?.[0]) - lng) ** 2 + (Number(place.c?.[1]) - lat) ** 2 }))

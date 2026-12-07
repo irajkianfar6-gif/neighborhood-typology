@@ -1,0 +1,8 @@
+{
+ "cityFa": "خمین",
+ "provinceFa": "استان مرکزی",
+ "aliases": ["خمین", "Khomein", "Khomeyn"],
+ "officialDomains": ["khomein.ir", "ostan-mr.ir", "amar.org.ir"],
+ "sources": [],
+ "notes": "لایهٔ محلات از دادهٔ باز OSM (۲۳ نقطهٔ place=neighbourhood) ساخته شده است. مرز هر محله ورونوی مشتق و بریده‌شده به مرز شهر است (tier=derived, isProxy=true) و تا بارگذاری مرز رسمی شهرداری، سطح انتشار PROVISIONAL می‌ماند."
+}

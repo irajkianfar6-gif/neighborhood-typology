@@ -78,11 +78,16 @@ function featureToEntry(f: Feature, file: string): GazetteerEntry | null {
 
   let geojson: AreaGeom;
   let tier: BoundaryTier;
-  let isProxy = false;
+  let isProxy = p.is_proxy === true;
   if (f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon') {
     geojson = f.geometry as unknown as AreaGeom;
     const src = `${str(p.source) ?? ''} ${boundarySource}`;
-    tier = /municipality|شهرداری/i.test(src) && !/^OSM/i.test(boundarySource) ? 'official' : 'osm_admin';
+    const declaredTier = str(p.boundary_tier);
+    // لایه‌های مشتق (مثلاً ورونوی از نقطه‌های محله) خودشان سطح مرز را اعلام می‌کنند
+    tier = declaredTier === 'official' || declaredTier === 'osm_admin' || declaredTier === 'derived'
+      ? declaredTier
+      : /municipality|شهرداری/i.test(src) && !/^OSM/i.test(boundarySource) ? 'official' : 'osm_admin';
+    if (tier === 'derived') isProxy = true;
   } else if (f.geometry?.type === 'Point') {
     const [lng, lat] = f.geometry.coordinates as [number, number];
     geojson = bufferPoint(lng, lat, 500);

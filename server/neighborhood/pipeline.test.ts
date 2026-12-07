@@ -26,6 +26,18 @@ test('gazetteer loads official Tehran boundaries (391) and Karaj', () => {
   assert.equal(ids.size, entries.length, 'شناسهٔ محله باید یکتا باشد');
 });
 
+test('Khomein derived neighborhood layer loads as an honest proxy (23 cells, no density claims)', () => {
+  const khomein = neighborhoodsOfCity('خمین');
+  assert.equal(khomein.length, 23);
+  assert.equal(khomein[0].citySlug, 'khomein');
+  assert.equal(khomein[0].provinceFa, 'استان مرکزی');
+  assert.ok(khomein.every((e) => e.boundary.tier === 'derived' && e.boundary.isProxy), 'مرز مشتق باید پروکسی باشد');
+  assert.ok(khomein.every((e) => e.boundary.areaKm2 > 0 && e.centroid.lat > 33.55 && e.centroid.lat < 33.7), 'سلول‌ها باید درون شهر خمین باشند');
+  assert.equal(khomein.reduce((sum, e) => sum + e.boundary.areaKm2, 0).toFixed(0), '25');
+  const resolved = resolveNeighborhood('بازار', 'خمین');
+  assert.equal(resolved.best?.entry.citySlug, 'khomein');
+});
+
 test('every official Tehran neighborhood name resolves to itself or asks the user to choose', () => {
   const failures: string[] = [];
   for (const e of neighborhoodsOfCity('تهران')) {
