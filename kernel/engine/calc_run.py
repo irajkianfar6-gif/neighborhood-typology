@@ -149,8 +149,9 @@ class CalcRun:
     def __init__(self, registries_dir, weight_override=None, weight_label=None,
                  calc_version_registry=None, data_version="pilot-D6-2026-09-02"):
         self.dir = registries_dir
-        self.engine = Engine(registries_dir)
         self.data_version = data_version
+        # انتخاب منبع آستانه با data_version انجام می‌شود: pilot → جدول قفل‌شده، بقیه → v2
+        self.engine = Engine(registries_dir, data_version=data_version)
         r419 = json.load(open(os.path.join(registries_dir, "registry_419.json"), encoding="utf-8"))
         self.cf = r419["code_field"]
         self.reg_by = {r[self.cf]: r for r in r419["records"]}

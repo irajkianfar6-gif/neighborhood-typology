@@ -34,9 +34,16 @@
   },
   "weights_thresholds": {
     "weight_version": "W-v1",
-    "threshold_version": "T-v1",
+    "threshold_version": "TH-v2.1",
+    "supersedes": [
+      "T-v1"
+    ],
     "calibrated": false,
-    "status": "PENDING_VALIDATION"
+    "status": "PENDING_VALIDATION",
+    "threshold_source": "threshold_registry_v2.json",
+    "pilot_threshold_pin": "pilot/threshold_set_T-v1.json (قفل‌شدهٔ بازتولیدپذیری؛ منبع کالیبراسیون نیست)",
+    "threshold_normative_hash": "sha256:ba62693ea9d58dc6645a317572894810b5e9d526ea2ca61915dfc59dff538357",
+    "recalibration": "npm run thresholds:calibrate -- --input <committee-approved.csv> --out kernel/registries/threshold_registry_v3.json --version TH-v2.2 --minutes <شمارهٔ صورت‌جلسه> [--approve]"
   },
   "engine": {
     "formula_tests": "18/18 PASS",
@@ -70,7 +77,8 @@
     "source_inventory.csv": "357804357262a6dd05180b441e8f9cbde44216269fcb4b0375fff367d4819474",
     "source_inventory.json": "1f3c8a6fcf4a64518229c7f9081f2b6130375941278e8279694c6db6f97f9a45",
     "sources_23.json": "b5d365ff6c144855fb01212499a4a2841805219c10b4e4c76533c15c9c9a2725",
-    "threshold_registry_v1.json": "9b5d648310dd6cdfede0aacb7318441a22cb805187e5c46994f31353c7583a3f",
-    "weight_registry_v1.json": "b7ede0a86f770c45170778987e8fd15f9e986215d34f5363e6a1cc5b417e8fc3"
+    "weight_registry_v1.json": "b7ede0a86f770c45170778987e8fd15f9e986215d34f5363e6a1cc5b417e8fc3",
+    "threshold_registry_v2.json": "ee328d9e9e491e9210253719eebd77ad7bf2b251b0b429ad6671095ce92af956",
+    "pilot/threshold_set_T-v1.json": "9b5d648310dd6cdfede0aacb7318441a22cb805187e5c46994f31353c7583a3f"
   }
 }

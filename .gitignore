@@ -44,3 +44,6 @@ Thumbs.db
 # ─── فایل‌های خروجی یکپارچه‌سازی اسناد (نسخه‌های تکراری با شماره) ──
 *(*).md
 *(*).txt
+
+# python venv used for kernel tests (shapely/rasterio)
+.venv-py/

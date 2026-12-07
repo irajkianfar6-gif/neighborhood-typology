@@ -263,7 +263,7 @@
 - **مرزها:** `mahalat/*.geojson` (تهران ۳۹۱ محله، کرج)، `iran.pbf` + `public/data/pbf/*` (شبکه معابر/POI ایران).
 - **جمعیت و خانوار:** `src/data/portals/population/*`، `server/data/census-unknown.json`، `src/data/portals/macro/blocks-per-subdistrict.json` (بلوک آماری).
 - **بنچمارک کلان:** `server/data/lfs-84|96|99.json` (نیروی کار)، `src/data/portals/development/*`، `src/data/portals/statistical/amarrasmi-registry.json`.
-- **رجیسترها:** `neighborhood_typology/indicator_registry_419.csv`، `kernel/registries/{registry_419, core_40, online_83, min_nonfield_indicator_set, threshold_registry_v1, weight_registry_v1, sources_23, procedures_25}.json`.
+- **رجیسترها:** `neighborhood_typology/indicator_registry_419.csv`، `kernel/registries/{registry_419, core_40, online_83, min_nonfield_indicator_set, threshold_registry_v2, weight_registry_v1, sources_23, procedures_25}.json` (جدول آستانهٔ قفل‌شدهٔ پایلوت در `kernel/pilot/threshold_set_T-v1.json` فقط برای بازتولید artifact است).
 - **پلن اجرایی ۱۶۴ شاخص:** `docs/decision-support/indicator-automation-plan-164.csv` (+ summary) و `server/decisionSupportRegistry164.ts`.
 - **ماهواره:** `server/data/satellite-pipeline/jobs/*` (COG تولیدشده)، `server/data/satellite-items.json`، `artifacts/satellite-validation-report.json`.
 - **اجرای نمونه (خط پایه رفتار سیستم):** `kernel/pilot/out/mvp2/*` شامل `gate_report_mvp2.json` با تصمیم `CONDITIONAL PASS` و محدودیت‌های اعلام‌شده؛ `server/data/decision-runs.json`.

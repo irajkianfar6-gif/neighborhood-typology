@@ -12,7 +12,9 @@
 - registries/procedures_25.json, questionnaire_15.json, sources_23.json — پشتیبان
 - schema/*.schema.json — JSON Schema (draft 2020-12) برای هر لایه + مدل مقدار/وضعیت + شواهد/منشأ + وزن/آستانه
 - registries/weight_registry_v1.json — وزن‌های برابر v1 (calibrated=false, §5.2)
-- registries/threshold_registry_v1.json — باندهای §5.4 + L/U هر شاخص (۵۰ مورد PENDING_VALIDATION)
+- registries/threshold_registry_v2.json — منبع یگانهٔ آستانه: باندهای §5.4 + آستانهٔ هنجاری (critical→L، target→U)؛ calibrated=false تا بازکالیبراسیون
+  - pilot/threshold_set_T-v1.json — جدول قفل‌شدهٔ pilot (فقط برای بازتولید اثر انگشت artifact؛ منبع کالیبراسیون نیست، دست نزنید)
+  - مسیر بازکالیبراسیون: `npm run thresholds:calibrate -- --input <csv> --out ... --version <TH-vX.Y> --minutes <صورت‌جلسه> [--approve]` → رجیستری نسخهٔ بعد با `threshold_normative_hash` تازه؛ سپس اجرای تازهٔ pilot و artifact تازه
 - engine/ — موتور محاسبات واقعی (calc_engine.py, status.py, provenance.py) + tests/test_formulas.py
 - engine/no_data_run.json — اثبات ضد جعل: بدون داده، همه‌چیز WAITING_FOR_DATA
 - registries/source_inventory.{json,csv} — فهرست منابع با وضعیت دسترسی (از شواهد اطلس)

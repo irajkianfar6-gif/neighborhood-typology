@@ -23,7 +23,7 @@ def check(name, cond):
 # ---------- build a synthetic fixture registries dir ----------
 def build_fixture_registries():
     d = tempfile.mkdtemp(prefix="FIXTURE_registries_")
-    # threshold registry with CALIBRATED fixture indicators (so the math can be exercised)
+    # threshold registry v2 (single source) with CALIBRATED fixture indicators, so the math can be exercised
     thr = {
         "version": "T-FIXTURE", "calibrated": True, "status": "FIXTURE",
         "status_bands": [{"lo": 0, "hi": 39, "label_fa": "بحرانی", "action_fa": "x"},
@@ -31,15 +31,15 @@ def build_fixture_registries():
                          {"lo": 60, "hi": 74, "label_fa": "متوسط", "action_fa": "x"},
                          {"lo": 75, "hi": 89, "label_fa": "خوب", "action_fa": "x"},
                          {"lo": 90, "hi": 100, "label_fa": "ممتاز", "action_fa": "x"}],
-        "indicator_LU": {
-            "FX-POS": {"L": 0.0, "U": 200.0, "lu_status": "CALIBRATED", "direction": "مستقیم (بیشتر=بهتر)"},
-            "FX-INV": {"L": 0.0, "U": 100.0, "lu_status": "CALIBRATED", "direction": "معکوس (کمتر=بهتر)"},
-            "FX-A1": {"L": 0.0, "U": 100.0, "lu_status": "CALIBRATED", "direction": "مستقیم (بیشتر=بهتر)"},
-            "FX-A2": {"L": 0.0, "U": 100.0, "lu_status": "CALIBRATED", "direction": "مستقیم (بیشتر=بهتر)"},
-            "FX-A3": {"L": 0.0, "U": 100.0, "lu_status": "CALIBRATED", "direction": "مستقیم (بیشتر=بهتر)"},
+        "normative": {
+            "FX-POS": {"unit": "score", "target": 200.0, "critical": 0.0, "basis": "FIXTURE"},
+            "FX-INV": {"unit": "score", "target": 100.0, "critical": 0.0, "basis": "FIXTURE", "direction": "inverse"},
+            "FX-A1": {"unit": "score", "target": 100.0, "critical": 0.0, "basis": "FIXTURE"},
+            "FX-A2": {"unit": "score", "target": 100.0, "critical": 0.0, "basis": "FIXTURE"},
+            "FX-A3": {"unit": "score", "target": 100.0, "critical": 0.0, "basis": "FIXTURE"},
         }
     }
-    json.dump(thr, open(os.path.join(d, "threshold_registry_v1.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(thr, open(os.path.join(d, "threshold_registry_v2.json"), "w", encoding="utf-8"), ensure_ascii=False)
     wgt = {"version": "W-FIXTURE", "scheme": "equal_v1", "calibrated": False, "status": "FIXTURE",
            "active_weights": "equal", "reference_only_atlas_coefficients": {}, "audit_trail": []}
     json.dump(wgt, open(os.path.join(d, "weight_registry_v1.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -164,6 +164,29 @@ check("(h) equity refuses with <2 groups -> INSUFFICIENT_COVERAGE",
 # ============ integrity: no hard-coded numbers (weights/thresholds read from registry) ============
 check("integrity: WeightSet reads version from registry (W-FIXTURE)", cr.weights.version == "W-FIXTURE")
 check("integrity: thresholds read from registry (T-FIXTURE)", cr.thr_version == "T-FIXTURE")
+
+# ============ migration: single v2 source + frozen pilot pin ============
+REAL_REG = os.path.join(KROOT, "registries")
+check("(m) live threshold registry v1 is gone",
+      not os.path.exists(os.path.join(REAL_REG, "threshold_registry_v1.json")))
+from engine.calc_engine import load_thresholds
+live = load_thresholds(REAL_REG)
+check("(m) live run reads v2 (TH-v2.1) and is uncalibrated",
+      live["version"] == "TH-v2.1" and live["calibrated"] is False
+      and live["source_registry"] == "threshold_registry_v2.json")
+pin = load_thresholds(REAL_REG, data_version="pilot-D6-2026-09-02")
+pin_hash = sha({"version": pin["version"],
+                "indicator_LU_sig": sha(pin.get("indicator_LU", {}))})
+check("(m) pilot run reproduces the frozen threshold_set hash",
+      pin["version"] == "T-v1"
+      and pin_hash == "sha256:ba62693ea9d58dc6645a317572894810b5e9d526ea2ca61915dfc59dff538357")
+check("(m) v2 carries status bands and an explicit recalibration route",
+      bool(live["status_bands"]) and isinstance(live.get("minReferenceN"), int))
+v2raw = json.load(open(os.path.join(REAL_REG, "threshold_registry_v2.json"), encoding="utf-8"))
+check("(m) v2 declares supersedes + recalibration + pilotCompatibility",
+      "T-v1" in (v2raw.get("supersedes") or [])
+      and bool((v2raw.get("recalibration") or {}).get("route"))
+      and (v2raw.get("pilotCompatibility") or {}).get("pinnedRegistry") == "pilot/threshold_set_T-v1.json")
 
 shutil.rmtree(FX, ignore_errors=True)
 print(f"\nCALC_RUN CONTRACT TESTS: {passed}/{total} passed")

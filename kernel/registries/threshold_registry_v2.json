@@ -1,5 +1,8 @@
 {
   "version": "TH-v2.1",
+  "supersedes": [
+    "T-v1"
+  ],
   "calibrated": false,
   "description": "آستانه‌های هنجاری نگاشت مقدار خام به امتیاز ۰..۱۰۰ (خطی بین critical و target). شاخص‌های بدون استاندارد هنجاری با صدک در توزیع مرجع شهر امتیاز می‌گیرند.",
   "normative": {
@@ -132,5 +135,57 @@
     0.05,
     0.95
   ],
-  "minReferenceN": 50
+  "minReferenceN": 50,
+  "status_bands": [
+    {
+      "lo": 0,
+      "hi": 39,
+      "label_fa": "بحرانی",
+      "action_fa": "مداخله فوری"
+    },
+    {
+      "lo": 40,
+      "hi": 59,
+      "label_fa": "ضعیف",
+      "action_fa": "مداخله اولویت‌دار"
+    },
+    {
+      "lo": 60,
+      "hi": 74,
+      "label_fa": "متوسط",
+      "action_fa": "بهبود هدفمند"
+    },
+    {
+      "lo": 75,
+      "hi": 89,
+      "label_fa": "خوب",
+      "action_fa": "تثبیت و ارتقا"
+    },
+    {
+      "lo": 90,
+      "hi": 100,
+      "label_fa": "ممتاز",
+      "action_fa": "حفاظت و انتقال تجربه"
+    }
+  ],
+  "pilotCompatibility": {
+    "pinnedRegistry": "pilot/threshold_set_T-v1.json",
+    "pinnedSha256": "sha256:9b5d648310dd6cdfede0aacb7318441a22cb805187e5c46994f31353c7583a3f",
+    "thresholdSetHash": "sha256:ba62693ea9d58dc6645a317572894810b5e9d526ea2ca61915dfc59dff538357",
+    "appliesTo": [
+      "pilot-D6-2026-09-02"
+    ],
+    "rule": "برای data_versionهای بالا موتور فقط جدول قفل‌شدهٔ pilot را می‌خواند تا اثر انگشت artifact بازتولید شود؛ هر اجرای جدید از همین فایل v2 می‌خواند. این جدول قفل‌شده منبع کالیبراسیون نیست."
+  },
+  "recalibration": {
+    "required": true,
+    "status": "NOT_STARTED",
+    "route": "npm run thresholds:calibrate -- --input <committee-approved.csv> --out kernel/registries/threshold_registry_v3.json --version TH-v2.2 --minutes <شمارهٔ صورت‌جلسه> [--approve]",
+    "requires": [
+      "صورت‌جلسهٔ کمیتهٔ روش‌شناسی برای هر آستانه",
+      "منبع استنادی در فیلد basis",
+      "اجرای تازهٔ pilot با نسخهٔ جدید و ثبت artifact و اثر انگشت تازه"
+    ],
+    "forbidden": "تغییر دستی calibrated یا آستانه‌ها در این فایل؛ هر تغییر باید از خروجی اسکریپت کالیبراسیون با اثر انگشت نسخهٔ جدید بیاید"
+  }
 }

@@ -82,8 +82,10 @@ def main():
     check("registries meta 200", st == 200)
     check("weight set W-v1 uncalibrated", r["registries"]["weight_set"]["version"] == "W-v1"
           and r["registries"]["weight_set"]["calibrated"] is False)
-    check("threshold set T-v1 uncalibrated", r["registries"]["threshold_set"]["version"] == "T-v1"
-          and r["registries"]["threshold_set"]["calibrated" ] is False)
+    check("threshold set TH-v2.1 uncalibrated (single source)",
+          r["registries"]["threshold_set"]["version"] == "TH-v2.1"
+          and r["registries"]["threshold_set"]["calibrated"] is False
+          and r["registries"]["threshold_set"]["source_file"] == "threshold_registry_v2.json")
 
     st, r = _req("GET", "/v1/registries/core_40")
     check("core_40 served", st == 200 and r["registry"] == "core_40")

@@ -118,9 +118,19 @@ class IngestionService:
         self._th = None
 
     def _thresholds(self) -> Dict[str, Any]:
+        """منبع یگانهٔ آستانه = threshold_registry_v2.json؛ شکل داخلی L/U از normative ساخته می‌شود."""
         if self._th is None:
-            with open(os.path.join(self.registries_dir, "threshold_registry_v1.json"), encoding="utf-8") as f:
-                self._th = json.load(f)
+            with open(os.path.join(self.registries_dir, "threshold_registry_v2.json"), encoding="utf-8") as f:
+                v2 = json.load(f)
+            calibrated = bool(v2.get("calibrated"))
+            lu: Dict[str, Dict[str, Any]] = {}
+            for code, spec in (v2.get("normative") or {}).items():
+                L, U = spec.get("critical"), spec.get("target")
+                lu[code] = {"L": L, "U": U, "unit": spec.get("unit"), "basis": spec.get("basis"),
+                            "direction": spec.get("direction") or (
+                                "inverse" if (L is not None and U is not None and L > U) else "positive"),
+                            "lu_status": "CALIBRATED" if calibrated else "PENDING_VALIDATION"}
+            self._th = {**v2, "indicator_LU": lu}
         return self._th
 
     def indicator_lu(self, indicator_code: str) -> Optional[Dict[str, Any]]:

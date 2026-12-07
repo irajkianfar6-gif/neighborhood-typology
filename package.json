@@ -34,7 +34,8 @@
     "test:all": "npm run lint && npm run test:typology && npm run test:methodology && npm run test:neighborhood && python kernel/engine/tests/test_formulas.py",
     "neighborhood:layers": "tsx scripts/fetch_city_layers.ts",
     "neighborhood:reference": "tsx scripts/build_reference_distribution.ts",
-    "neighborhood:open-data": "tsx scripts/fetch_open_data.ts"
+    "neighborhood:open-data": "tsx scripts/fetch_open_data.ts",
+    "thresholds:calibrate": "tsx scripts/calibrate_thresholds.ts"
   },
   "dependencies": {
     "@amcharts/amcharts5": "^5.20.2",

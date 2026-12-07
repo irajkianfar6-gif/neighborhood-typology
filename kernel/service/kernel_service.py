@@ -62,7 +62,7 @@ REGISTRY_FILES = {
     "questionnaire_15": "questionnaire_15.json",
     "sources_23": "sources_23.json",
     "weights": "weight_registry_v1.json",
-    "thresholds": "threshold_registry_v1.json",
+    "thresholds": "threshold_registry_v2.json",
     "calc_versions": "calc_version_registry.json",
 }
 
@@ -113,15 +113,23 @@ def _error(code: str, message: str, status: int = 400, **extra):
 
 def _registry_meta() -> dict:
     w = _load_json_if(os.path.join(REG, "weight_registry_v1.json")) or {}
-    t = _load_json_if(os.path.join(REG, "threshold_registry_v1.json")) or {}
+    t = _load_json_if(os.path.join(REG, "threshold_registry_v2.json")) or {}
     cv = _load_json_if(CALC_VERSION_REGISTRY) or {"versions": []}
+    pc = t.get("pilotCompatibility") or {}
     return {
         "indicator_version": "registry-419-v1",
         "methodology_version": METHODOLOGY_VERSION,
         "weight_set": {"version": w.get("version"), "scheme": w.get("scheme"),
                        "calibrated": bool(w.get("calibrated")), "status": w.get("status")},
         "threshold_set": {"version": t.get("version"),
-                          "calibrated": bool(t.get("calibrated")), "status": t.get("status")},
+                          "calibrated": bool(t.get("calibrated")),
+                          "status": t.get("status") or ("CALIBRATED" if t.get("calibrated") else "UNCALIBRATED"),
+                          "source_file": "threshold_registry_v2.json",
+                          "normative_count": len(t.get("normative") or {}),
+                          "pilot_compatibility": {"pinnedRegistry": pc.get("pinnedRegistry"),
+                                                  "thresholdSetHash": pc.get("thresholdSetHash"),
+                                                  "appliesTo": pc.get("appliesTo") or []} if pc else None,
+                          "recalibration": t.get("recalibration") or None},
         "calculation_versions": [v.get("version_id") for v in cv.get("versions", [])],
         "files": REGISTRY_FILES,
     }
@@ -134,7 +142,7 @@ def _publish_gate(result: dict, wmeta: dict) -> dict:
     if not wmeta["weight_set"]["calibrated"]:
         reasons.append("وزن‌ها کالیبره نشده‌اند (W-v1, PENDING_VALIDATION)")
     if not wmeta["threshold_set"]["calibrated"]:
-        reasons.append("آستانه‌های L/U کالیبره نشده‌اند (T-v1, PENDING_VALIDATION)")
+        reasons.append("آستانه‌های L/U کالیبره نشده‌اند (TH-v2.1, PENDING_VALIDATION)")
     n_valid = sum(1 for p in result.get("indicators", [])
                   if p["normalized"]["status"] in ("OBSERVED", "PROXY", "ESTIMATED")
                   and p["normalized"]["value"] is not None)
