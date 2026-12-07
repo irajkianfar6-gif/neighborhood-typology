@@ -72,6 +72,11 @@ export default defineConfig(({mode}) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
+        // توکن توسعهٔ محلی برای رابط کاربری (بدون صفحهٔ ورود)
+        '/api/auth': {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
         // سرویس هوش مصنوعی از مسیر سرور (کلید و انتخاب مدل فقط در سرور؛ نام مدل از پاسخ حذف می‌شود)
         '/api/ai': {
           target: apiProxyTarget,

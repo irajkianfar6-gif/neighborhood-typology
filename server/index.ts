@@ -25,7 +25,8 @@ import { createSatellitePipelineRouter } from './satellitePipeline';
 import { createSourceRouter } from './sources/router';
 import { SourceRuntime } from './sources/runtime';
 import { findPython } from './kernelClient';
-import { authMiddleware } from './security/auth';
+import crypto from 'node:crypto';
+import { addToken, authMiddleware, loadAuthConfig } from './security/auth';
 import { corsMiddleware } from './security/cors';
 import { rateLimit } from './security/rateLimit';
 import { auditMiddleware } from './security/audit';
@@ -170,6 +171,29 @@ addCollector(() => {
 });
 for (const sig of ['SIGTERM', 'SIGINT'] as const) process.once(sig, () => { void stopPgSync().finally(() => process.exit(0)); });
 
+// ---------- توکن توسعهٔ محلی ----------
+// رابط کاربری صفحهٔ ورود ندارد و کاربر ناشناس فقط نقش «viewer» دارد؛ در نتیجه
+// بدون توکن، تحلیل محله و گونه‌بندی برای هر بازدیدکننده 401 می‌شود. برای اینکه
+// اجرای محلی/پیش‌نمایش کار کند، وقتی NODE_ENV=production نیست و هیچ توکنی هم
+// تنظیم نشده، یک توکن پایدار در server/data ساخته و از مسیر /api/auth/dev-token
+// به رابط کاربری داده می‌شود. در تولید این مسیر هرگز فعال نمی‌شود.
+const authConfig = loadAuthConfig();
+const DEV_TOKEN_FILE = path.join(DATA_DIR, 'dev-auth-token.txt');
+const devAuthToken: string | null = (() => {
+  if (process.env.NODE_ENV === 'production' || !authConfig.enforce || authConfig.tokens.size > 0) return null;
+  try {
+    const saved = fs.readFileSync(DEV_TOKEN_FILE, 'utf8').trim();
+    if (saved.length >= 16) return saved;
+  } catch { /* نخستین اجرا */ }
+  const created = crypto.randomBytes(24).toString('hex');
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(DEV_TOKEN_FILE, created, { mode: 0o600 });
+  } catch { /* اگر نوشتن نشد، توکن فقط تا پایان این فرایند معتبر است */ }
+  return created;
+})();
+if (devAuthToken) addToken(authConfig, devAuthToken, 'admin');
+
 const app = express();
 // CORS با فهرست مجاز (ARA_ALLOWED_ORIGINS) — دیگر «*» نیست
 app.use(corsMiddleware());
@@ -181,7 +205,7 @@ app.use((req, res, next) => (req.path.startsWith('/api/agentic/documents') ? nex
 // پشت nginx/Cloudflare باید قبل از rate limit تنظیم شود تا req.ip واقعی باشد
 app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
 // احراز هویت و نقش (ARA_API_TOKENS) + لاگ ممیزی نوشتنی‌ها + محدودیت نرخ
-app.use(authMiddleware());
+app.use(authMiddleware(authConfig));
 app.use(auditMiddleware());
 app.use('/api/decision-support/analyze', rateLimit({ name: 'analyze', windowMs: 60_000, max: Number(process.env.ARA_RATE_ANALYZE_PER_MIN || 60) }));
 app.use('/api/decision-support/neighborhoods/analyze', rateLimit({ name: 'neighborhood-analyze', windowMs: 60_000, max: Number(process.env.ARA_RATE_ANALYZE_PER_MIN || 60) }));
@@ -212,6 +236,17 @@ app.get('/api/health', (_req, res) => {
       sourceCacheDir: process.env.SOURCE_CACHE_DIR || path.join(DATA_DIR, 'source-cache'),
     },
   });
+});
+
+// ---------- توکن توسعهٔ محلی برای رابط کاربری ----------
+// فقط خارج از تولید و فقط وقتی هیچ توکن دیگری تنظیم نشده باشد.
+app.get('/api/auth/dev-token', (_req, res) => {
+  if (!devAuthToken) {
+    res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'توکن توسعه در این محیط فعال نیست.' } });
+    return;
+  }
+  res.set('Cache-Control', 'no-store');
+  res.json({ success: true, data: { token: devAuthToken, role: 'admin', scope: 'local-development' } });
 });
 
 // ---------- پراکسی یکسان‌مبدأ سرویس هوش مصنوعی (کلید فقط روی سرور می‌ماند) ----------
@@ -434,6 +469,13 @@ app.listen(PORT, () => {
   console.log(`[sci] lfs years: ${[...lfs.keys()].sort().join(', ')}; provinces: ${Object.keys(provinceMap).length}`);
   console.log(`[sci] ui: ${fs.existsSync(path.join(DIST_DIR, 'index.html')) ? 'dist (production build)' : 'served by vite dev server'}`);
   console.log(`[sci] env files: ${LOADED_ENV_FILES.length ? LOADED_ENV_FILES.join(', ') : 'none (using process env only)'}`);
+  const authCfg = authConfig;
+  console.log(`[sci] auth: enforce=${authCfg.enforce} anon=${authCfg.anonRole} tokens=${authCfg.tokens.size}`);
+  if (!authCfg.enforce) console.warn('[sci] ⚠ ARA_AUTH_ENFORCE=0 — کنترل دسترسی غیرفعال است؛ فقط برای توسعهٔ محلی.');
+  if (devAuthToken) console.warn('[sci] ⚠ توکن توسعهٔ محلی فعال است (نقش admin) — رابط کاربری خودکار آن را می‌گیرد؛ در تولید صادر نمی‌شود.');
+  if (authCfg.enforce && (authCfg.anonRole === 'admin' || authCfg.anonRole === 'operator')) {
+    console.warn(`[sci] ⚠ ARA_ANON_ROLE=${authCfg.anonRole} — کاربر ناشناس دسترسی نوشتنی دارد.`);
+  }
 });
 
 // ---------- مدیریت خطای یکپارچه ----------

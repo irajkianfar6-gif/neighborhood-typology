@@ -1,3 +1,4 @@
+import './lib/apiToken'; // تزریق توکن دسترسی در درخواست‌های /api (باید پیش از سایر ماژول‌ها باشد)
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
