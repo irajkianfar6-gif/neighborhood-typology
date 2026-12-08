@@ -706,7 +706,7 @@ export default function NeighborhoodTypologyPage({ onOpenGeoportal }: Neighborho
               </div>
               <div className="relative">
                 <NeighborhoodLocationMap boundaries={localBoundaries} administrativeBoundaries={administrativeBoundaries} candidates={locationResults} selectedCandidate={selectedSearchLocation?.candidate_id ?? null} onSelectCandidate={(candidate) => selectLocation(candidate as LocationSearchResult)} onPickPoint={handleMapPoint} onBoundaryDraft={(geometry) => updateForm('optional_boundary_geojson', geometry)} />
-                {localBoundariesLoading && <span className="absolute left-3 top-3 z-[600] rounded-md border border-line bg-surface/95 px-2 py-1 text-[8px] font-black text-ink-500">در حال بارگذاری مرزهای تهران و کرج…</span>}
+                {localBoundariesLoading && <span className="absolute left-3 top-3 z-[600] rounded-md border border-line bg-surface/95 px-2 py-1 text-[8px] font-black text-ink-500">در حال بارگذاری مرزهای محلی (تهران، کرج، خمین)…</span>}
               </div>
             </div>
             {form.optional_boundary_geojson && (
