@@ -1,0 +1,137 @@
+city:
+  id: tehran
+  name_fa: تهران
+  country_code: ir
+  h3_resolution: 9
+  hex_edge_m: 175
+  data_buffer_m: 1500
+  job_buffer_m: 6000
+walk:
+  speed_kmh: 4.5
+  max_snap_m: 250
+  detour_factor: 1.3
+reference_distribution:
+  # فاز ۰/۱: مرزهای مطلق موقت که باید کارفرما تأیید کند. پس از ≥۱۰ محله: nscope freeze-bounds
+  status: provisional_normative_v0
+  bounds:
+    H1: {L: 0.30, U: 0.95, source: normative_v0}
+    H5: {L: 0.20, U: 1.00, source: normative_v0}
+    C1: {L: 0.0,  U: 8.0,  source: normative_v0}
+    C2: {L: 0.0,  U: 24.0, source: normative_v0}
+    C3: {L: 0.0,  U: 0.80, source: normative_v0}
+    C4: {L: 0.00, U: 1.00, source: normative_v0}
+    C5: {L: 0.0,  U: 1.0,  source: survey_scale}
+    S1: {L: 0.0,  U: 1.0,  source: survey_scale}
+    S2: {L: 0.0,  U: 1.0,  source: survey_scale}
+    S3: {L: 0.0,  U: 1.0,  source: survey_scale}
+    S4: {L: 0.0,  U: 1.0,  source: survey_scale}
+    S5: {L: 0.0,  U: 1.0,  source: survey_scale}
+    E2: {L: 0.50, U: 15.0, source: normative_v0}
+    E4: {L: 0.25, U: 1.20, source: normative_v0}
+    P1: {L: 0.0,  U: 1.0,  source: audit_scale}
+    P2: {L: 0.20, U: 0.80, source: normative_v0}
+    P3: {L: 0.00, U: 1.00, source: normative_v0}
+    P4: {L: 0.20, U: 1.00, source: normative_v0}
+    P5: {L: 0.0,  U: 0.60, source: audit_scale}
+    N1: {L: 0.10, U: 0.45, source: doc_absolute_ndvi_growing_season}
+    N2: {L: 5.0,  U: 55.0, source: who_aqg_2021_lower_bound}
+    N3: {L: -3.0, U: 4.0,  source: normative_v0}
+    N4: {L: 0.0,  U: 1.0,  source: exposure_scale}
+    N5: {L: 0.20, U: 1.00, source: normative_v0}
+    G1: {L: 0.20, U: 1.00, source: normative_v0}
+    G2: {L: 0.0,  U: 10.0, source: normative_v0}
+    G4: {L: 0.0,  U: 1.0,  source: share_scale}
+    G5: {L: 0.0,  U: 1.0,  source: share_scale}
+    R1: {L: 2.0,  U: 60.0, source: normative_v0}
+    R2: {L: 0.0,  U: 20000.0, source: normative_v0}
+    R3: {L: 0.30, U: 1.00, source: normative_v0}
+evidence_score:
+  weights: {sources: 0.35, agreement: 0.25, freshness: 0.25, n: 0.15}
+  freshness_half_life_months: {survey: 12, field: 12, listings: 1, proxy: 3, osm: 3, network_model: 3, remote_sensing: 12, modeled: 3, admin: 12, official_stat: 24, vision: 12, ai_extraction: 6, open_data: 6}
+bootstrap:
+  n_resamples: 1000
+  min_units: 5
+facilities:
+  school: {amenity: [school]}
+  cultural: {amenity: [library, theatre, cinema, arts_centre, community_centre], tourism: [museum, gallery]}
+  grocery: {shop: [supermarket, convenience, greengrocer, grocery]}
+  bakery: {shop: [bakery]}
+  pharmacy: {amenity: [pharmacy], healthcare: [pharmacy]}
+  health: {amenity: [clinic, doctors, hospital], healthcare: [clinic, doctor, hospital, centre]}
+  bank: {amenity: [bank, atm]}
+  transit_stop: {highway: [bus_stop], railway: [station, subway_entrance, halt, tram_stop], public_transport: [platform, station, stop_position]}
+  business: {shop: ["*"], amenity: [restaurant, cafe, fast_food, bank, pharmacy, marketplace, fuel], office: ["*"], craft: ["*"]}
+  heritage: {historic: ["*"], heritage: ["*"]}
+public_space:
+  leisure: [park, garden, playground]
+  place: [square]
+  threshold_m: 400
+jobs:
+  budget_min: 45
+  access_walk_max_min: 15
+  grid_m: 250
+  weights: {office: 8, hospital: 60, university: 40, college: 20, school: 25, kindergarten: 5, townhall: 30,
+            police: 10, post_office: 5, bank: 6, clinic: 8, pharmacy: 3, marketplace: 15, restaurant: 4,
+            cafe: 3, fast_food: 3, shop: 2, craft: 3, landuse_commercial: 20, landuse_retail: 20, landuse_industrial: 30}
+gtfs:
+  peak_start: "07:00:00"
+  peak_end: "09:00:00"
+  min_departures_per_hour: 4
+  max_wait_s: 1200
+housing:
+  deposit_to_rent_monthly: 0.03      # هر واحد ودیعه = ۳٪ اجاره ماهانه (نرخ رایج بازار؛ در نسخه روش ثبت شود)
+  standard_unit_m2: 75
+  min_listings: 30
+  area_range_m2: [20, 500]
+income:
+  monthly_toman: null                # باید با منبع قابل دفاع تنظیم شود؛ در غیر این صورت E4 سکوت میکند
+  source: null
+complaints:
+  categories:
+    waste_water: [پسماند, زباله, نخاله, آب, فاضلاب, آبگرفتگی, waste, water]
+  sla_days: 3
+  min_records: 30
+hazards:
+  weights: {flood: 1.0, subsidence: 1.0, seismic: 1.0, landslide: 1.0, pollution: 0.8, other: 0.7}
+street_audit:
+  min_confidence: 0.6
+  min_hex_coverage: 0.5
+  max_images_per_hex: 3
+  max_image_age_years: 5
+ai_records:
+  min_location_confidence: 0.6
+  min_records: 3
+  window_months: 12
+ookla:
+  kind: mobile
+  lag_quarters: 2
+air_quality:
+  window_days: 92
+sentinel:
+  stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  sign_url: https://planetarycomputer.microsoft.com/api/sas/v1/sign
+  collection: sentinel-2-l2a
+  months: [6, 7, 8, 9]
+  cloud_max_pct: 20
+  max_scenes: 6
+  min_valid_scenes: 3
+landsat:
+  stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  sign_url: https://planetarycomputer.microsoft.com/api/sas/v1/sign
+  collection: landsat-c2-l2
+  months: [6, 7, 8]
+  cloud_max_pct: 20
+  max_scenes: 4
+  min_valid_scenes: 2
+calibration:
+  min_points: 20
+  min_spearman: 0.5
+sensitivity:
+  enabled: true
+  restricted_m: -100
+  extended_m: 300
+  flag_delta_std: 10
+peers:
+  min_hoods: 10
+  k: 8
+  features: [P4, R3, E2, N1, P2, H5, C4, N2]

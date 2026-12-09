@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neighborscope"
+version = "0.2.0"
+description = "مَحَله‌اسکوپ: موتور شواهد چندمنبعی برای سنجش کیفیت محله"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6", "pyyaml>=6", "jsonschema>=4.20", "numpy>=1.26",
+  "networkx>=3.2", "requests>=2.31",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27", "python-multipart>=0.0.9"]
+rs = ["rasterio>=1.3"]
+ookla = ["duckdb>=0.10"]
+docs = ["pypdf>=4"]
+h3 = ["h3>=4"]
+pg = ["psycopg[binary]>=3.1"]
+orchestration = ["dagster>=1.6", "dagster-webserver"]
+dev = ["pytest>=8", "pytest-cov", "ruff", "httpx"]
+all = ["neighborscope[api,rs,ookla,docs,h3,pg]"]
+
+[project.scripts]
+nscope = "neighborscope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["p0: تست‌های توقف‌دهنده انتشار", "slow: نیازمند داده یا شبکه", "live: نیازمند اینترنت"]
+addopts = "-m 'not live'"

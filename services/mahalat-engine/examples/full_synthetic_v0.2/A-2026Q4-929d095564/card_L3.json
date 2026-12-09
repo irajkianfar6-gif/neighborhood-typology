@@ -1,0 +1,5425 @@
+{
+  "card_schema": "neighborscope.card.v0.2",
+  "analysis_id": "A-2026Q4-929d095564",
+  "pipeline_version": "nscope-pipeline-0.2.0",
+  "package_version": "0.2.0",
+  "generated_at": "2026-12-09T00:00:00",
+  "period": "2026Q4",
+  "hood": {
+    "location_id": "faa214cc-178f-5b6a-9d81-d64597fbf6d7",
+    "name_fa": "محله مصنوعی نمونه (داده ساختگی)",
+    "boundary_source": "snapshot",
+    "boundary_confidence": 0.5,
+    "area_ha": 166.0,
+    "n_hex": 20,
+    "hex_edge_m": 175.0,
+    "hex_area_m2": 79566.1,
+    "centroid": [
+      50.998536,
+      35.001149
+    ],
+    "frame_warnings": [
+      "population_census_or_uploaded_points"
+    ],
+    "unconnected_hex_share": 0.0
+  },
+  "reference_bounds_status": "provisional_normative_v0",
+  "summary_fa": "از 40 شاخص، 31 شاخص محاسبه شد (10 پروکسی/مدلشده، 6 میدانی، 1 بدون استانداردسازی تا قفل مرز شهری)، 1 مورد بهدلیل کیفیت متوقف شد و 8 مورد «اندازهگیرینشده» ماند (1 مورد فقط با پیمایش میدانی).",
+  "counts": {
+    "total": 40,
+    "computed": 31,
+    "computed_unstandardized": 1,
+    "field": 6,
+    "computed_proxy": 10,
+    "quality_blocked": 1,
+    "not_measured": 8,
+    "field_only": 1
+  },
+  "data_health": {
+    "score": 94.4,
+    "dimensions": {
+      "indicator_coverage": 0.775,
+      "freshness": 1.0,
+      "spatial_coverage": 1.0,
+      "source_diversity": 1.0,
+      "sample_adequacy": 1.0,
+      "provenance_quality": 1.0
+    },
+    "weights": {
+      "indicator_coverage": 0.25,
+      "freshness": 0.2,
+      "spatial_coverage": 0.2,
+      "source_diversity": 0.15,
+      "sample_adequacy": 0.1,
+      "provenance_quality": 0.1
+    },
+    "verdict_fa": "قابل استفاده برای تشخیص و برنامه‌ریزی سبک؛ هنوز بدون کالیبراسیون میدانی"
+  },
+  "capitals": {
+    "H": {
+      "score": 58.6,
+      "status": "computed",
+      "n_valid": 3,
+      "n_total": 5,
+      "unmeasured": [
+        "H2",
+        "H3"
+      ],
+      "warnings": [
+        "partial_capital_coverage"
+      ],
+      "min_tier": 2,
+      "name_fa": "انسانی"
+    },
+    "S": {
+      "score": 48.2,
+      "status": "computed",
+      "n_valid": 5,
+      "n_total": 5,
+      "unmeasured": [],
+      "warnings": [],
+      "min_tier": 3,
+      "name_fa": "اجتماعی"
+    },
+    "E": {
+      "score": null,
+      "status": "null_quality_block",
+      "reason": "only_2_valid_indicators",
+      "n_valid": 2,
+      "n_total": 5,
+      "unmeasured": [
+        "E3",
+        "E5"
+      ],
+      "warnings": [],
+      "name_fa": "اقتصادی"
+    },
+    "P": {
+      "score": 56.1,
+      "status": "computed",
+      "n_valid": 5,
+      "n_total": 5,
+      "unmeasured": [],
+      "warnings": [],
+      "min_tier": 1,
+      "name_fa": "کالبدی"
+    },
+    "N": {
+      "score": 39.6,
+      "status": "computed",
+      "n_valid": 5,
+      "n_total": 5,
+      "unmeasured": [],
+      "warnings": [],
+      "min_tier": 1,
+      "name_fa": "طبیعی"
+    },
+    "C": {
+      "score": 40.3,
+      "status": "computed",
+      "n_valid": 4,
+      "n_total": 5,
+      "unmeasured": [
+        "C1"
+      ],
+      "warnings": [
+        "partial_capital_coverage"
+      ],
+      "min_tier": 1,
+      "name_fa": "فرهنگی"
+    },
+    "G": {
+      "score": 38.6,
+      "status": "computed",
+      "n_valid": 3,
+      "n_total": 5,
+      "unmeasured": [
+        "G3",
+        "G5"
+      ],
+      "warnings": [
+        "partial_capital_coverage"
+      ],
+      "min_tier": 1,
+      "name_fa": "نهادی/حکمرانی"
+    },
+    "R": {
+      "score": 31.8,
+      "status": "computed",
+      "n_valid": 3,
+      "n_total": 5,
+      "unmeasured": [
+        "R4",
+        "R5"
+      ],
+      "warnings": [
+        "partial_capital_coverage"
+      ],
+      "min_tier": 2,
+      "name_fa": "شبکه‌ای"
+    }
+  },
+  "indicators": [
+    {
+      "indicator_id": "H1",
+      "name_fa": "سطح تحصیلات",
+      "capital": "H",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.7096,
+      "raw_unit": "share_adults_secondary_plus",
+      "raw_ci": [
+        0.6801,
+        0.7411
+      ],
+      "value_standardized": 63.01,
+      "std_ci": [
+        58.47,
+        67.86
+      ],
+      "n": 40,
+      "reliability_tier": 2,
+      "evidence_score": 0.605,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "ci_block_cluster_bootstrap",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "blocks": 40,
+        "std_ci": [
+          58.47,
+          67.86
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم بزرگسالان ۲۵+ با تحصیلات متوسطه و بالاتر از سرشماری بلوکی (بارگذاری کارفرما).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "2649517eaf32e5caa66dae8df5f4d98944b9624702c2c1b298386da8dc087e96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "census": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.3,
+          "U": 0.95,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "H2",
+      "name_fa": "مهارت و اشتغالپذیری",
+      "capital": "H",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "index",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "فقط با داده اداری بارگذاریشده (admin_values).",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "H3",
+      "name_fa": "اشتغال پایدار",
+      "capital": "H",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "share",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "نیازمند توافق داده بیمه؛ ورود از admin_values.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "H4",
+      "name_fa": "سلامت عمومی",
+      "capital": "H",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.62,
+      "raw_unit": "index",
+      "raw_ci": [
+        0.55,
+        0.69
+      ],
+      "value_standardized": 62.0,
+      "std_ci": [
+        55.0,
+        69.0
+      ],
+      "n": 1200,
+      "reliability_tier": 2,
+      "evidence_score": 0.65,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "admin_supplied",
+        "admin_supplied_value",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "admin_source": "مرکز بهداشت (ساختگی)",
+        "admin_date": "2026-09-22",
+        "std_ci": [
+          55.0,
+          69.0
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "داده تجمیعی مراکز بهداشت از admin_values.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "31325bfbafaca91c5f36502a6adb279482ad6fd053a7d70b3ad38e9d7331558d",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "admin_values": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "admin_row"
+        }
+      }
+    },
+    {
+      "indicator_id": "H5",
+      "name_fa": "دسترسی آموزشی (مدرسه)",
+      "capital": "H",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.6069,
+      "raw_unit": "share_pop_15min",
+      "raw_ci": [
+        0.3119,
+        0.8997
+      ],
+      "value_standardized": 50.87,
+      "std_ci": [
+        13.99,
+        87.46
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.586,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "osm_school_completeness_unverified",
+        "population_census_or_uploaded_points",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "n_facilities_in_reach_area": 5,
+        "median_minutes": 7.9,
+        "std_ci": [
+          13.99,
+          87.46
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم جمعیت در ۱۵ دقیقه پیاده شبکهای تا نزدیکترین مدرسه.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "cfa186d1a67d84a2a9e01afb434ef080a68c583e0c7310cfaf7a6f0e6330ac96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.2,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "S1",
+      "name_fa": "اعتماد اجتماعی",
+      "capital": "S",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.482,
+      "raw_unit": "likert_0_1",
+      "raw_ci": [
+        0.4596,
+        0.5039
+      ],
+      "value_standardized": 48.2,
+      "std_ci": [
+        45.96,
+        50.39
+      ],
+      "n": 220,
+      "reliability_tier": 3,
+      "evidence_score": 0.65,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q1",
+          "q2"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "std": 49.9,
+              "std_ci": [
+                46.8,
+                53.2
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 46.2,
+              "std_ci": [
+                43.1,
+                49.3
+              ],
+              "n": 102
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 50.0,
+              "std_ci": [
+                45.1,
+                55.0
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 47.7,
+              "std_ci": [
+                45.4,
+                50.2
+              ],
+              "n": 176
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          45.96,
+          50.39
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.0",
+      "notes_fa": "فقط با پیمایش (گویههای q1، q2).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "S2",
+      "name_fa": "مشارکت محلی",
+      "capital": "S",
+      "chain_link": "U",
+      "role": "use",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.2579,
+      "raw_unit": "share",
+      "raw_ci": [
+        0.2003,
+        0.3172
+      ],
+      "value_standardized": 25.79,
+      "std_ci": [
+        20.03,
+        31.72
+      ],
+      "n": 220,
+      "reliability_tier": 3,
+      "evidence_score": 0.65,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q6"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "std": 26.7,
+              "std_ci": [
+                18.8,
+                35.0
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 24.8,
+              "std_ci": [
+                16.8,
+                33.5
+              ],
+              "n": 102
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 36.1,
+              "std_ci": [
+                22.3,
+                50.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 23.1,
+              "std_ci": [
+                17.2,
+                29.7
+              ],
+              "n": 176
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          20.03,
+          31.72
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.0",
+      "notes_fa": "پیمایش q6.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "S3",
+      "name_fa": "شبکه حمایتی",
+      "capital": "S",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.5835,
+      "raw_unit": "likert_0_1",
+      "raw_ci": [
+        0.5501,
+        0.6138
+      ],
+      "value_standardized": 58.35,
+      "std_ci": [
+        55.01,
+        61.38
+      ],
+      "n": 220,
+      "reliability_tier": 3,
+      "evidence_score": 0.65,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q3"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "std": 58.3,
+              "std_ci": [
+                53.3,
+                63.1
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 58.4,
+              "std_ci": [
+                53.7,
+                62.6
+              ],
+              "n": 102
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 62.7,
+              "std_ci": [
+                55.4,
+                70.0
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 57.2,
+              "std_ci": [
+                53.5,
+                60.7
+              ],
+              "n": 176
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          55.01,
+          61.38
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.0",
+      "notes_fa": "پیمایش q3.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "S4",
+      "name_fa": "تعلق به محله",
+      "capital": "S",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.6063,
+      "raw_unit": "likert_0_1",
+      "raw_ci": [
+        0.5844,
+        0.6286
+      ],
+      "value_standardized": 60.63,
+      "std_ci": [
+        58.44,
+        62.86
+      ],
+      "n": 220,
+      "reliability_tier": 3,
+      "evidence_score": 0.65,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q4",
+          "q5"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "std": 62.9,
+              "std_ci": [
+                59.9,
+                66.0
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 58.0,
+              "std_ci": [
+                54.6,
+                61.6
+              ],
+              "n": 102
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 62.0,
+              "std_ci": [
+                56.4,
+                66.9
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 60.3,
+              "std_ci": [
+                57.7,
+                62.9
+              ],
+              "n": 176
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          58.44,
+          62.86
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.0",
+      "notes_fa": "پیمایش q4، q5.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "S5",
+      "name_fa": "امنیت ادراکی",
+      "capital": "S",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.4807,
+      "raw_unit": "likert_0_1",
+      "raw_ci": [
+        0.4595,
+        0.5045
+      ],
+      "value_standardized": 48.07,
+      "std_ci": [
+        45.95,
+        50.45
+      ],
+      "n": 220,
+      "reliability_tier": 3,
+      "evidence_score": 0.65,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q7",
+          "q8"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "std": 40.9,
+              "std_ci": [
+                37.9,
+                43.8
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 56.4,
+              "std_ci": [
+                53.1,
+                59.6
+              ],
+              "n": 102
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 49.4,
+              "std_ci": [
+                44.2,
+                54.6
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 47.7,
+              "std_ci": [
+                45.1,
+                50.3
+              ],
+              "n": 176
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          45.95,
+          50.45
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.0",
+      "notes_fa": "پیمایش q7، q8؛ پروکسی شکایات فقط پس از کالیبراسیون.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "E1",
+      "name_fa": "رفاه/درآمد پروکسی",
+      "capital": "E",
+      "chain_link": null,
+      "role": "context",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 491847.8261,
+      "raw_unit": "rent_equiv_toman_per_m2",
+      "raw_ci": [
+        453727.2727,
+        601976.2832
+      ],
+      "value_standardized": null,
+      "std_ci": [
+        null,
+        null
+      ],
+      "n": 71,
+      "reliability_tier": 1,
+      "evidence_score": 0.621,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "asking_prices_not_transactions",
+        "iqr_outliers_removed_1",
+        "listings_deduplicated_3",
+        "not_standardized_reference_bounds_missing",
+        "reference_bounds_missing",
+        "single_component_proxy_nightlights_not_integrated",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "listings": 71,
+        "std_ci": [
+          null,
+          null
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانه اجاره معادل هر متر مربع از آگهیها؛ استانداردسازی فقط پس از freeze-bounds شهری.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "f883ca3d8485d286c64ad346a50f87ac5f4ec174c91fbad9d9732ba9a267149e",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "listings": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": null,
+          "U": null,
+          "source": null
+        }
+      }
+    },
+    {
+      "indicator_id": "E2",
+      "name_fa": "پویایی کسبوکار (تراکم)",
+      "capital": "E",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.8358,
+      "raw_unit": "businesses_per_ha",
+      "raw_ci": [
+        0.685,
+        0.9866
+      ],
+      "value_standardized": 2.32,
+      "std_ci": [
+        1.28,
+        3.36
+      ],
+      "n": 133,
+      "reliability_tier": 1,
+      "evidence_score": 0.639,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "osm_business_completeness_unverified",
+        "single_period_static_density",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "business_count_inside": 133,
+        "area_ha": 159.13,
+        "std_ci": [
+          1.28,
+          3.36
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "تراکم POI تجاری OSM؛ پوشش OSM در ایران ناقص است.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "cfa186d1a67d84a2a9e01afb434ef080a68c583e0c7310cfaf7a6f0e6330ac96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.5,
+          "U": 15.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "E3",
+      "name_fa": "اشتغال محلی",
+      "capital": "E",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "index",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "ثبت اصناف؛ ورود از admin_values.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "E4",
+      "name_fa": "بار هزینه مسکن",
+      "capital": "E",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "negative",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 1.054,
+      "raw_unit": "rent_to_income",
+      "raw_ci": [
+        0.9723,
+        1.2899
+      ],
+      "value_standardized": 15.37,
+      "std_ci": [
+        0.0,
+        23.97
+      ],
+      "n": 71,
+      "reliability_tier": 1,
+      "evidence_score": 0.621,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "asking_prices_not_transactions",
+        "income_proxy_synthetic",
+        "iqr_outliers_removed_1",
+        "listings_deduplicated_3",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "median_rent_equiv_per_m2": 491847.8,
+        "standard_unit_m2": 75,
+        "deposit_to_rent_monthly": 0.03,
+        "income_monthly_toman": 35000000,
+        "std_ci": [
+          0.0,
+          23.97
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "اجاره معادل واحد ۷۵ متری ÷ درآمد ماهانه پروکسی. آگهی قیمت پیشنهادی است نه معامله.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "f883ca3d8485d286c64ad346a50f87ac5f4ec174c91fbad9d9732ba9a267149e",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "listings": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.25,
+          "U": 1.2,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "E5",
+      "name_fa": "مالکیت محلی کسبوکار",
+      "capital": "E",
+      "chain_link": null,
+      "role": "conversion",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "share",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "field_survey_required",
+      "null_reason_fa": "فقط با پیمایش میدانی قابل سنجش است",
+      "warnings": [],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "فقط با پیمایش کسبوکار.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "P1",
+      "name_fa": "کیفیت ابنیه",
+      "capital": "P",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.5394,
+      "raw_unit": "condition_0_1",
+      "raw_ci": [
+        0.4234,
+        0.6408
+      ],
+      "value_standardized": 53.94,
+      "std_ci": [
+        42.34,
+        64.08
+      ],
+      "n": 78,
+      "reliability_tier": 1,
+      "evidence_score": 0.624,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "facade_visible_condition_only",
+        "synthetic_snapshot",
+        "vision_model_output_human_audit_required"
+      ],
+      "components": {
+        "images": 78,
+        "hex_coverage": 1.0,
+        "std_ci": [
+          42.34,
+          64.08
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "ممیزی بینایی ماشین تصویر خیابان (building_condition).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "dbbc83617f7356bc0a408047c023234cdc4d124126f515c877986c8131f4981d",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "street_audit": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "audit_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "P2",
+      "name_fa": "پیادهپذیری",
+      "capital": "P",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.6685,
+      "raw_unit": "composite_0_1",
+      "raw_ci": [
+        0.6152,
+        0.7084
+      ],
+      "value_standardized": 78.09,
+      "std_ci": [
+        69.21,
+        84.74
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.761,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "synthetic_snapshot",
+        "vision_model_output_human_audit_required"
+      ],
+      "components": {
+        "scores": {
+          "connectivity": 0.5806,
+          "sidewalk": 0.707,
+          "crossing": 0.9115,
+          "shade": 0.515
+        },
+        "weights": {
+          "connectivity": 0.4,
+          "sidewalk": 0.25,
+          "crossing": 0.2,
+          "shade": 0.15
+        },
+        "intersections_per_km2": 157.7,
+        "sidewalk_tag_coverage": 0.51,
+        "crossings_per_main_km": 5.47,
+        "std_ci": [
+          69.21,
+          84.74
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "۰٫۴۰ اتصال + ۰٫۲۵ پیادهرو + ۰٫۲۰ ایمنی تقاطع + ۰٫۱۵ سایه (سایه از ممیزی تصویر خیابان).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "4fb9af09798c23bad49cd534d0eec107608f6ba8c44224286ced72ce06feacf2",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot",
+          "street_audit": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.2,
+          "U": 0.8,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "P3",
+      "name_fa": "دسترسی به فضای عمومی سبز",
+      "capital": "P",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.0645,
+      "raw_unit": "share_pop_400m",
+      "raw_ci": [
+        0.0,
+        0.2115
+      ],
+      "value_standardized": 6.45,
+      "std_ci": [
+        0.0,
+        21.15
+      ],
+      "n": 20,
+      "reliability_tier": 1,
+      "evidence_score": 0.586,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "access_not_quality_or_use",
+        "osm_park_completeness_unverified",
+        "population_census_or_uploaded_points",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "n_facilities_in_reach_area": 5,
+        "median_minutes": 9.0,
+        "std_ci": [
+          0.0,
+          21.15
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم جمعیت در ۴۰۰ متر پیاده شبکهای تا لبه پارک/بوستان/زمین بازی/میدان.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "cfa186d1a67d84a2a9e01afb434ef080a68c583e0c7310cfaf7a6f0e6330ac96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "P4",
+      "name_fa": "دسترسی به خدمات پایه",
+      "capital": "P",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.7773,
+      "raw_unit": "mean_share_5_services",
+      "raw_ci": [
+        0.6886,
+        0.8903
+      ],
+      "value_standardized": 72.17,
+      "std_ci": [
+        61.07,
+        86.29
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.586,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "osm_service_completeness_unverified",
+        "population_census_or_uploaded_points",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "facility_counts": {
+          "grocery": 25,
+          "bakery": 10,
+          "pharmacy": 6,
+          "health": 3,
+          "bank": 8
+        },
+        "share_by_service": {
+          "grocery": 1.0,
+          "bakery": 0.6123,
+          "pharmacy": 1.0,
+          "health": 0.927,
+          "bank": 0.3474
+        },
+        "std_ci": [
+          61.07,
+          86.29
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانگین سهم ۵ خدمت پایه در ۱۵ دقیقه پیاده.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "cfa186d1a67d84a2a9e01afb434ef080a68c583e0c7310cfaf7a6f0e6330ac96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.2,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "P5",
+      "name_fa": "بینظمی محیطی",
+      "capital": "P",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "negative",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.1806,
+      "raw_unit": "disorder_0_1",
+      "raw_ci": [
+        0.1156,
+        0.2602
+      ],
+      "value_standardized": 69.91,
+      "std_ci": [
+        56.63,
+        80.73
+      ],
+      "n": 78,
+      "reliability_tier": 3,
+      "evidence_score": 0.624,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "field_calibrated",
+        "synthetic_snapshot",
+        "vision_model_audit_sample_required",
+        "vision_model_output_human_audit_required"
+      ],
+      "components": {
+        "images": 78,
+        "hex_coverage": 1.0,
+        "std_ci": [
+          56.63,
+          80.73
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "زباله، دیوارنویسی، رهاشدگی، انسداد پیادهرو از ممیزی تصویر خیابان.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "dbbc83617f7356bc0a408047c023234cdc4d124126f515c877986c8131f4981d",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "street_audit": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 0.6,
+          "source": "audit_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "N1",
+      "name_fa": "پوشش سبز",
+      "capital": "N",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.2157,
+      "raw_unit": "ndvi_index",
+      "raw_ci": [
+        0.1612,
+        0.2773
+      ],
+      "value_standardized": 33.06,
+      "std_ci": [
+        17.49,
+        50.66
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.586,
+      "source_flag": "remote_sensing",
+      "source_flag_fa": "سنجش‌ازدور",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "ndvi_sees_vegetation_not_public_green_quality",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "hex_coverage": 1.0,
+        "n_scenes": 5,
+        "tile": "SYN",
+        "year": 2026,
+        "std_ci": [
+          17.49,
+          50.66
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانه NDVI فصل رشد Sentinel-2 L2A با ماسک ابر.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "83bedd0f47009100a43cd3888841a320a104d93c63fc71bccf2ef0e72007acae",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "sentinel": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.1,
+          "U": 0.45,
+          "source": "doc_absolute_ndvi_growing_season"
+        }
+      }
+    },
+    {
+      "indicator_id": "N2",
+      "name_fa": "کیفیت هوا (PM2.5)",
+      "capital": "N",
+      "chain_link": null,
+      "role": "context",
+      "direction": "negative",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 33.4831,
+      "raw_unit": "pm25_ugm3",
+      "raw_ci": [
+        31.8734,
+        35.1539
+      ],
+      "value_standardized": 43.03,
+      "std_ci": [
+        39.69,
+        46.25
+      ],
+      "n": 92,
+      "reliability_tier": 1,
+      "evidence_score": 0.628,
+      "source_flag": "modeled",
+      "source_flag_fa": "مدل‌شده",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_ground_station_validation",
+        "regional_context_not_intra_city",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "days": 92,
+        "window": [
+          "2026-09-08",
+          "2026-12-08"
+        ],
+        "model": "synthetic",
+        "who_aqg_annual_ugm3": 5,
+        "std_ci": [
+          39.69,
+          46.25
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "مدل CAMS؛ فقط زمینه منطقهای.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "04e652b90370fec1fea7d7def7428573f2b64841908eeb7d52512a8effcc1aa8",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "openmeteo": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 5.0,
+          "U": 55.0,
+          "source": "who_aqg_2021_lower_bound"
+        }
+      }
+    },
+    {
+      "indicator_id": "N3",
+      "name_fa": "گرمای سطح (ناهنجاری محلی)",
+      "capital": "N",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "negative",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 1.6529,
+      "raw_unit": "lst_anomaly_c",
+      "raw_ci": [
+        0.6805,
+        2.2426
+      ],
+      "value_standardized": 33.53,
+      "std_ci": [
+        25.11,
+        47.42
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.586,
+      "source_flag": "remote_sensing",
+      "source_flag_fa": "سنجش‌ازدور",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "lst_surface_not_air_temperature",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "ring_mean_lst_c": 40.99,
+        "hex_coverage": 1.0,
+        "n_scenes": 3,
+        "std_ci": [
+          25.11,
+          47.42
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانگین LST تابستان Landsat ۸/۹ درون محله منهای حلقه پیرامونی ۱٫۵ کیلومتری.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "6de2589091c9ab721bd6e84159c9ea511ef0c02a66d137ac9289fe30082ccdd7",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "landsat": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": -3.0,
+          "U": 4.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "N4",
+      "name_fa": "مخاطرات محیطی",
+      "capital": "N",
+      "chain_link": null,
+      "role": "context",
+      "direction": "negative",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.118,
+      "raw_unit": "exposure_0_1",
+      "raw_ci": [
+        0.0,
+        0.2739
+      ],
+      "value_standardized": 88.2,
+      "std_ci": [
+        72.61,
+        100.0
+      ],
+      "n": 20,
+      "reliability_tier": 1,
+      "evidence_score": 0.586,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "hazard_layers_as_supplied_check_currency",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "hexes_exposed_by_type": {
+          "flood": 2,
+          "seismic": 1
+        },
+        "std_ci": [
+          72.61,
+          100.0
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.1",
+      "notes_fa": "مواجهه وزن جمعیتی با لایههای رسمی خطر (سیل، فرونشست، گسل) بارگذاریشده.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "da936acd86b43d6f49eb70379333e09d327543cad81e51690856843bd73ea1a8",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "hazards": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "exposure_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "N5",
+      "name_fa": "آب و پسماند",
+      "capital": "N",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.0769,
+      "raw_unit": "share_closed_3d",
+      "raw_ci": [
+        0.0288,
+        0.1252
+      ],
+      "value_standardized": 0.0,
+      "std_ci": [
+        0.0,
+        0.0
+      ],
+      "n": 104,
+      "reliability_tier": 1,
+      "evidence_score": 0.632,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "clipped_outside_reference_range",
+        "synthetic_snapshot",
+        "voice_bias_reporting_rate"
+      ],
+      "components": {
+        "sla_days": 3,
+        "records": 104,
+        "std_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.1",
+      "notes_fa": "سهم شکایات پسماند/آب بستهشده در ۳ روز (سامانه ۱۳۷).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "3f75327c690bc3b6b7dafb3bf377f3df87753ea8a18357c25344f1dc98464fc8",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "complaints": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.2,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "C1",
+      "name_fa": "هویت و میراث",
+      "capital": "C",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "sites_per_km2",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": "no_data",
+      "null_reason_fa": "داده‌ای در منبع پیدا نشد",
+      "warnings": [
+        "no_heritage_feature_in_osm_absence_not_proven"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "تراکم عناصر تاریخی/میراثی OSM در محله و حاشیه ۳۰۰ متری.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "C2",
+      "name_fa": "رویدادهای فرهنگی",
+      "capital": "C",
+      "chain_link": "U",
+      "role": "use",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 6.0,
+      "raw_unit": "events_12m",
+      "raw_ci": [
+        1.199,
+        10.801
+      ],
+      "value_standardized": 25.0,
+      "std_ci": [
+        5.0,
+        45.0
+      ],
+      "n": 6,
+      "reliability_tier": 1,
+      "evidence_score": 0.555,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "ai_extracted_human_audit_required",
+        "ci_poisson_count",
+        "documents_coverage_unknown",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "events_in_window": 6,
+        "window": [
+          "2025-12-31",
+          "2026-12-31"
+        ],
+        "std_ci": [
+          5.0,
+          45.0
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "تعداد رویدادهای ۱۲ ماه اخیر استخراجشده با AI (با شاهد متنی).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "901598d0b6dfb881bb7816a75d7d356d87cbf292d4e7d855343efdaafab4bb08",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "events": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 24.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "C3",
+      "name_fa": "تنوع",
+      "capital": "C",
+      "chain_link": null,
+      "role": "context",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.606,
+      "raw_unit": "simpson_0_1",
+      "raw_ci": [
+        0.596,
+        0.6155
+      ],
+      "value_standardized": 75.75,
+      "std_ci": [
+        74.5,
+        76.93
+      ],
+      "n": 40,
+      "reliability_tier": 1,
+      "evidence_score": 0.605,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "categories": [
+          "div_household_couple",
+          "div_household_family",
+          "div_household_single"
+        ],
+        "std_ci": [
+          74.5,
+          76.93
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "شاخص تنوع سیمپسون روی ستونهای div_* سرشماری.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "2649517eaf32e5caa66dae8df5f4d98944b9624702c2c1b298386da8dc087e96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "census": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 0.8,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "C4",
+      "name_fa": "دسترسی فرهنگی",
+      "capital": "C",
+      "chain_link": "A",
+      "role": "access",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.2439,
+      "raw_unit": "share_pop_15min",
+      "raw_ci": [
+        0.0402,
+        0.5291
+      ],
+      "value_standardized": 24.39,
+      "std_ci": [
+        4.02,
+        52.91
+      ],
+      "n": 20,
+      "reliability_tier": 1,
+      "evidence_score": 0.586,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "osm_cultural_poi_completeness_unverified",
+        "population_census_or_uploaded_points",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "n_facilities_in_reach_area": 2,
+        "median_minutes": 19.8,
+        "std_ci": [
+          4.02,
+          52.91
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم جمعیت در ۱۵ دقیقه پیاده تا کتابخانه/فرهنگسرا/سینما/موزه.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "cfa186d1a67d84a2a9e01afb434ef080a68c583e0c7310cfaf7a6f0e6330ac96",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "C5",
+      "name_fa": "مشارکت جوانان",
+      "capital": "C",
+      "chain_link": "U",
+      "role": "use",
+      "direction": "positive",
+      "registry_status": "unmeasured",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.3614,
+      "raw_unit": "share",
+      "raw_ci": [
+        0.2234,
+        0.5077
+      ],
+      "value_standardized": 36.14,
+      "std_ci": [
+        22.34,
+        50.77
+      ],
+      "n": 44,
+      "reliability_tier": 2,
+      "evidence_score": 0.608,
+      "source_flag": "field",
+      "source_flag_fa": "میدانی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "no_mrp_small_area_model",
+        "survey_weighted_mean",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "items": [
+          "q6"
+        ],
+        "groups": {
+          "gender": {
+            "female": {
+              "suppressed": "group_below_min_n"
+            },
+            "male": {
+              "suppressed": "group_below_min_n"
+            }
+          },
+          "age": {
+            "under_30": {
+              "std": 36.1,
+              "std_ci": [
+                22.3,
+                50.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "suppressed": "group_below_min_n"
+            }
+          }
+        },
+        "survey_version": "1.0",
+        "std_ci": [
+          22.34,
+          50.77
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "پیمایش q6 برای پاسخگویان زیر ۳۰ سال.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "d54a0f7a2e0199ca8cd2438bb132d99a091ff86e1a6e347abed6e36347813dc8",
+        "method_version": "1.0",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "survey": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "survey_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "G1",
+      "name_fa": "پاسخگویی خدمات",
+      "capital": "G",
+      "chain_link": "E",
+      "role": "experience",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.6062,
+      "raw_unit": "composite_0_1",
+      "raw_ci": [
+        0.5729,
+        0.6515
+      ],
+      "value_standardized": 50.78,
+      "std_ci": [
+        46.62,
+        56.44
+      ],
+      "n": 271,
+      "reliability_tier": 2,
+      "evidence_score": 0.65,
+      "source_flag": "admin",
+      "source_flag_fa": "اداری/رسمی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "synthetic_snapshot",
+        "voice_bias_reporting_rate"
+      ],
+      "components": {
+        "closure_rate": 0.646,
+        "median_days": 13.0,
+        "std_ci": [
+          46.62,
+          56.44
+        ]
+      },
+      "public_sensitive": true,
+      "method_version": "1.1",
+      "notes_fa": "۰٫۵ نرخ بستهشدن + ۰٫۵ (۱ − میانه روز پاسخ/۳۰)؛ پرچم سوگیری صدا.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "3f75327c690bc3b6b7dafb3bf377f3df87753ea8a18357c25344f1dc98464fc8",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "complaints": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.2,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "G2",
+      "name_fa": "پروژههای تأمینمالیشده",
+      "capital": "G",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 4.0,
+      "raw_unit": "funded_projects",
+      "raw_ci": [
+        0.08,
+        7.92
+      ],
+      "value_standardized": 40.0,
+      "std_ci": [
+        0.8,
+        79.2
+      ],
+      "n": 4,
+      "reliability_tier": 1,
+      "evidence_score": 0.546,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "ai_extracted_human_audit_required",
+        "ci_poisson_count",
+        "documents_coverage_unknown",
+        "no_per_capita_budget_split",
+        "revalidation_rejected_1",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "funded_projects": 4,
+        "documented_budget_rial": 25700000000,
+        "matched_records": 4,
+        "std_ci": [
+          0.8,
+          79.2
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "تعداد پروژههای دارای بودجه مستند در محله (استخراج AI، location_confidence ≥ ۰٫۶)؛ بدون تقسیم سرانه بودجه.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "3da79cdbe59659d4fa1d3668525529740c879c436cc30b387c62a3d063b11788",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "projects": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 10.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "G3",
+      "name_fa": "هماهنگی بیندستگاهی",
+      "capital": "G",
+      "chain_link": null,
+      "role": "conversion",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "share",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "پروکسی ضعیف؛ admin_values.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "G4",
+      "name_fa": "پروژههای تکمیلشده",
+      "capital": "G",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.25,
+      "raw_unit": "share_completed",
+      "raw_ci": [
+        0.0456,
+        0.6994
+      ],
+      "value_standardized": 25.0,
+      "std_ci": [
+        4.56,
+        69.94
+      ],
+      "n": 4,
+      "reliability_tier": 1,
+      "evidence_score": 0.546,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "ai_extracted_human_audit_required",
+        "ci_wilson",
+        "documents_coverage_unknown",
+        "revalidation_rejected_1",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "completed": 1,
+        "with_status": 4,
+        "std_ci": [
+          4.56,
+          69.94
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم پروژههای تکمیلشده از کل پروژههای مستند.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "3da79cdbe59659d4fa1d3668525529740c879c436cc30b387c62a3d063b11788",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "projects": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 1.0,
+          "source": "share_scale"
+        }
+      }
+    },
+    {
+      "indicator_id": "G5",
+      "name_fa": "ظرفیت اجرا",
+      "capital": "G",
+      "chain_link": null,
+      "role": "conversion",
+      "direction": "positive",
+      "registry_status": "proxy",
+      "status": "null_quality_block",
+      "status_fa": "متوقف‌شده به‌دلیل کیفیت",
+      "value_raw": null,
+      "raw_unit": "mean_progress_0_1",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": "too_few_records",
+      "null_reason_fa": "رکورد کافی نیست",
+      "warnings": [
+        "ai_extracted_human_audit_required",
+        "documents_coverage_unknown",
+        "in_progress_with_progress_2_lt_3"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانگین پیشرفت فیزیکی پروژههای در حال اجرا.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "R1",
+      "name_fa": "اتصال دیجیتال",
+      "capital": "R",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 17.0734,
+      "raw_unit": "download_mbps",
+      "raw_ci": [
+        12.9713,
+        20.2883
+      ],
+      "value_standardized": 25.99,
+      "std_ci": [
+        18.92,
+        31.53
+      ],
+      "n": 514,
+      "reliability_tier": 2,
+      "evidence_score": 0.65,
+      "source_flag": "proxy",
+      "source_flag_fa": "پروکسی",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "speedtest_users_not_representative",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "tiles": 6,
+        "tests": 514,
+        "kind": "mobile",
+        "year": 2026,
+        "quarter": 2,
+        "std_ci": [
+          18.92,
+          31.53
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "میانگین وزنی (تعداد تست) سرعت دانلود کاشیهای Ookla Open Data.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "17462e49046b54aa91f362422ff233d4ccb8ae59166e54333de0eda9c923f7fa",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "ookla": "snapshot"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 2.0,
+          "U": 60.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "R2",
+      "name_fa": "دسترسی به شغل ۴۵ دقیقه",
+      "capital": "R",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 7394.2818,
+      "raw_unit": "weighted_jobs_45min",
+      "raw_ci": [
+        5269.0574,
+        8815.4735
+      ],
+      "value_standardized": 36.97,
+      "std_ci": [
+        26.35,
+        44.08
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.761,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "job_poi_weighted_proxy",
+        "jobs_outside_fetch_radius_not_counted",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "job_cells": 1595,
+        "total_job_weight_in_radius": 16599.0,
+        "std_ci": [
+          26.35,
+          44.08
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "فرصت شغلی پروکسی (POI وزندار) قابل دسترس در ۴۵ دقیقه پیاده + یک سفر حملونقل عمومی (GTFS).",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "686f28d851ff312ecbd40f171ad8980f2cbd88e47c677c9b14f512978f63b16b",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass_jobs": "snapshot",
+          "gtfs": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.0,
+          "U": 20000.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "R3",
+      "name_fa": "دسترسی حملونقل عمومی",
+      "capital": "R",
+      "chain_link": "C",
+      "role": "capacity",
+      "direction": "positive",
+      "registry_status": "implemented",
+      "status": "computed",
+      "status_fa": "محاسبه‌شده",
+      "value_raw": 0.528,
+      "raw_unit": "share_pop_500m",
+      "raw_ci": [
+        0.2205,
+        0.8167
+      ],
+      "value_standardized": 32.57,
+      "std_ci": [
+        0.0,
+        73.81
+      ],
+      "n": 20,
+      "reliability_tier": 2,
+      "evidence_score": 0.761,
+      "source_flag": "network_model",
+      "source_flag_fa": "مدل شبکه‌ای",
+      "null_reason": null,
+      "null_reason_fa": null,
+      "warnings": [
+        "population_census_or_uploaded_points",
+        "synthetic_snapshot"
+      ],
+      "components": {
+        "n_facilities_in_reach_area": 25,
+        "median_minutes": 5.1,
+        "gtfs_frequent_stops": 25,
+        "min_departures_per_hour": 4,
+        "std_ci": [
+          0.0,
+          73.81
+        ]
+      },
+      "public_sensitive": false,
+      "method_version": "1.1",
+      "notes_fa": "سهم جمعیت در ۵۰۰ متر پیاده تا ایستگاه؛ با GTFS فقط ایستگاه با ≥۴ حرکت در ساعت اوج.",
+      "last_updated": "2026-12-08",
+      "provenance": {
+        "input_hash": "7ce51eafc227e37164a624dde5cf2fc33f7a5f5632eb70a4a518971ca7aa854d",
+        "method_version": "1.1",
+        "retrieved_at": "2026-12-08T10:00:00",
+        "connector_versions": {
+          "overpass": "snapshot",
+          "gtfs": "upload-1"
+        },
+        "analyst": "snapshot",
+        "run_seed": 2027,
+        "boundary_scenario": "base",
+        "reference_bounds": {
+          "L": 0.3,
+          "U": 1.0,
+          "source": "normative_v0"
+        }
+      }
+    },
+    {
+      "indicator_id": "R4",
+      "name_fa": "پیوند با بیرون محله",
+      "capital": "R",
+      "chain_link": "U",
+      "role": "use",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "index",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "داده مبدأ–مقصد اپراتور؛ admin_values.",
+      "last_updated": null,
+      "provenance": null
+    },
+    {
+      "indicator_id": "R5",
+      "name_fa": "جریانهای اقتصادی",
+      "capital": "R",
+      "chain_link": "O",
+      "role": "outcome",
+      "direction": "positive",
+      "registry_status": "planned",
+      "status": "null_no_data",
+      "status_fa": "اندازه‌گیری‌نشده (بی‌داده)",
+      "value_raw": null,
+      "raw_unit": "index",
+      "raw_ci": null,
+      "value_standardized": null,
+      "std_ci": null,
+      "n": null,
+      "reliability_tier": 0,
+      "evidence_score": 0.0,
+      "source_flag": "not_measured",
+      "source_flag_fa": "اندازه‌گیری‌نشده",
+      "null_reason": "not_implemented",
+      "null_reason_fa": "هنوز پیاده‌سازی نشده (فاز بعد)",
+      "warnings": [
+        "admin_values_upload_can_supply_this"
+      ],
+      "components": {},
+      "public_sensitive": false,
+      "method_version": "1.0",
+      "notes_fa": "تراکنش تجمیعی؛ admin_values.",
+      "last_updated": null,
+      "provenance": null
+    }
+  ],
+  "sources": {
+    "overpass": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "openmeteo": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "sentinel": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "landsat": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "ookla": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "overpass_jobs": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "admin_values": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "admin_supplied",
+        "synthetic_snapshot"
+      ]
+    },
+    "census": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "complaints": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "voice_bias_reporting_rate",
+        "synthetic_snapshot"
+      ]
+    },
+    "events": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "ai_extracted_human_audit_required",
+        "synthetic_snapshot"
+      ]
+    },
+    "field_points": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "gtfs": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "hazards": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    },
+    "listings": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "listings_deduplicated_3",
+        "asking_prices_not_transactions",
+        "synthetic_snapshot"
+      ]
+    },
+    "projects": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "ai_extracted_human_audit_required",
+        "revalidation_rejected_1",
+        "synthetic_snapshot"
+      ]
+    },
+    "street_audit": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "vision_model_output_human_audit_required",
+        "synthetic_snapshot"
+      ]
+    },
+    "survey": {
+      "ok": true,
+      "retrieved_at": "2026-12-08T10:00:00",
+      "flags": [
+        "synthetic_snapshot"
+      ]
+    }
+  },
+  "allowed_use": {
+    "data_gap_listing": true,
+    "field_audit_prioritization": true,
+    "low_cost_reversible_decisions": true,
+    "budget_allocation": false,
+    "neighborhood_ranking": false,
+    "causal_claims": false,
+    "note_fa": "برخی شاخصها کالیبره/میدانی (سطح ۳) هستند: تصمیم اجرایی متوسط فقط برای همانها؛ تخصیص بودجه جدی نیازمند شواهد سطح ۴ (ارزیابی شبهتجربی) است.",
+    "medium_cost_decisions_for_tier3_indicators": true
+  },
+  "access_level": 3,
+  "global_warnings": [
+    "reference_bounds_provisional_normative",
+    "boundary_requires_user_confirmation"
+  ],
+  "aux_measures": {
+    "green_use": {
+      "name_fa": "استفاده از فضای سبز",
+      "value": 0.2153,
+      "std": 21.5,
+      "std_ci": [
+        19.4,
+        23.8
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 22.0,
+            "std_ci": [
+              19.3,
+              25.0
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 20.9,
+            "std_ci": [
+              17.5,
+              24.3
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 21.2,
+            "std_ci": [
+              16.7,
+              26.1
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 21.6,
+            "std_ci": [
+              19.2,
+              23.9
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "green_experience": {
+      "name_fa": "تجربه فضای سبز",
+      "value": 0.3577,
+      "std": 35.8,
+      "std_ci": [
+        32.9,
+        38.8
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 36.4,
+            "std_ci": [
+              32.3,
+              40.7
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 35.1,
+            "std_ci": [
+              30.8,
+              39.6
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 37.2,
+            "std_ci": [
+              32.2,
+              42.6
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 35.4,
+            "std_ci": [
+              31.9,
+              39.0
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "transit_use": {
+      "name_fa": "استفاده از حملونقل عمومی",
+      "value": 0.58,
+      "std": 58.0,
+      "std_ci": [
+        51.2,
+        64.6
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 59.7,
+            "std_ci": [
+              51.1,
+              68.9
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 56.1,
+            "std_ci": [
+              47.1,
+              66.0
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 69.2,
+            "std_ci": [
+              54.5,
+              82.4
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 55.1,
+            "std_ci": [
+              47.3,
+              62.3
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "transit_experience": {
+      "name_fa": "تجربه حملونقل عمومی",
+      "value": 0.4881,
+      "std": 48.8,
+      "std_ci": [
+        46.0,
+        51.7
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 46.5,
+            "std_ci": [
+              42.5,
+              50.6
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 51.4,
+            "std_ci": [
+              46.7,
+              55.4
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 52.7,
+            "std_ci": [
+              46.3,
+              59.0
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 47.8,
+            "std_ci": [
+              44.5,
+              50.9
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "housing_tenure_security": {
+      "name_fa": "امنیت تصرف مسکن",
+      "value": 0.385,
+      "std": 38.5,
+      "std_ci": [
+        35.3,
+        41.8
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 38.4,
+            "std_ci": [
+              34.2,
+              42.8
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 38.7,
+            "std_ci": [
+              34.3,
+              43.3
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 36.5,
+            "std_ci": [
+              29.4,
+              42.8
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 39.0,
+            "std_ci": [
+              35.6,
+              42.9
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "housing_experience": {
+      "name_fa": "رضایت از مسکن",
+      "value": 0.525,
+      "std": 52.5,
+      "std_ci": [
+        49.4,
+        55.1
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 51.8,
+            "std_ci": [
+              47.8,
+              55.8
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 53.3,
+            "std_ci": [
+              49.5,
+              57.6
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 54.9,
+            "std_ci": [
+              48.3,
+              60.8
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 51.9,
+            "std_ci": [
+              48.6,
+              55.1
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "health_selfrated": {
+      "name_fa": "سلامت خودگزارشی",
+      "value": 0.6227,
+      "std": 62.3,
+      "std_ci": [
+        59.0,
+        65.5
+      ],
+      "n": 220,
+      "tier": 3,
+      "source": "survey",
+      "groups": {
+        "gender": {
+          "female": {
+            "std": 62.7,
+            "std_ci": [
+              58.7,
+              66.6
+            ],
+            "n": 118
+          },
+          "male": {
+            "std": 61.8,
+            "std_ci": [
+              57.1,
+              66.0
+            ],
+            "n": 102
+          }
+        },
+        "age": {
+          "under_30": {
+            "std": 67.7,
+            "std_ci": [
+              61.4,
+              74.7
+            ],
+            "n": 44
+          },
+          "over_30": {
+            "std": 60.9,
+            "std_ci": [
+              57.5,
+              64.0
+            ],
+            "n": 176
+          }
+        }
+      },
+      "warnings": []
+    },
+    "osm_green_share": {
+      "name_fa": "سهم مساحت پارک (OSM)",
+      "value": 0.1205,
+      "std": 48.19,
+      "std_ci": null,
+      "n": null,
+      "tier": 1,
+      "source": "overpass",
+      "warnings": [
+        "osm_polygon_completeness_unverified",
+        "normative_bounds_0_025"
+      ],
+      "groups": {}
+    },
+    "admin:E2": {
+      "name_fa": "مقدار اداری E2",
+      "value": 12.0,
+      "std": 79.31,
+      "std_ci": null,
+      "n": null,
+      "tier": 2,
+      "source": "admin:اتحادیه اصناف (ساختگی)",
+      "warnings": [],
+      "groups": {}
+    }
+  },
+  "domain_chains": {
+    "green_space": {
+      "name_fa": "فضای سبز",
+      "links": {
+        "C": {
+          "value": 33.1,
+          "ci": [
+            17.5,
+            50.7
+          ],
+          "tier": 2,
+          "members": [
+            "N1"
+          ]
+        },
+        "A": {
+          "value": 6.5,
+          "ci": [
+            0.0,
+            21.1
+          ],
+          "tier": 1,
+          "members": [
+            "P3"
+          ]
+        },
+        "U": {
+          "value": 21.5,
+          "ci": [
+            19.4,
+            23.8
+          ],
+          "tier": 3,
+          "members": [
+            "aux:green_use"
+          ]
+        },
+        "E": {
+          "value": 51.3,
+          "ci": [
+            45.2,
+            56.7
+          ],
+          "tier": 3,
+          "members": [
+            "aux:green_experience",
+            "S5",
+            "P5"
+          ]
+        },
+        "O": null
+      },
+      "gaps": [
+        {
+          "transition": "C->A",
+          "gap": 0.804,
+          "ci": [
+            0.141,
+            0.985
+          ],
+          "from_value": 33.1,
+          "to_value": 6.5,
+          "evidence_tier": 1
+        },
+        {
+          "transition": "A->U",
+          "gap": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "from_value": 6.5,
+          "to_value": 21.5,
+          "evidence_tier": 1
+        },
+        {
+          "transition": "U->E",
+          "gap": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "from_value": 21.5,
+          "to_value": 51.3,
+          "evidence_tier": 3
+        }
+      ],
+      "main_bottleneck": "C->A",
+      "main_gap": 0.804,
+      "verdict": "bottleneck",
+      "pattern": "C_low_A_low",
+      "unmeasured_links": [
+        "O"
+      ],
+      "warnings": [
+        "naive_expectation_until_peer_model"
+      ]
+    },
+    "transport": {
+      "name_fa": "حملونقل",
+      "links": {
+        "C": {
+          "value": 32.6,
+          "ci": [
+            0.0,
+            73.8
+          ],
+          "tier": 2,
+          "members": [
+            "R3"
+          ]
+        },
+        "A": {
+          "value": 78.1,
+          "ci": [
+            69.2,
+            84.7
+          ],
+          "tier": 2,
+          "members": [
+            "P2"
+          ]
+        },
+        "U": {
+          "value": 58.0,
+          "ci": [
+            51.2,
+            64.6
+          ],
+          "tier": 3,
+          "members": [
+            "aux:transit_use"
+          ]
+        },
+        "E": {
+          "value": 48.8,
+          "ci": [
+            46.0,
+            51.7
+          ],
+          "tier": 3,
+          "members": [
+            "aux:transit_experience"
+          ]
+        },
+        "O": {
+          "value": 37.0,
+          "ci": [
+            26.4,
+            44.1
+          ],
+          "tier": 2,
+          "members": [
+            "R2"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "transition": "C->A",
+          "gap": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "from_value": 32.6,
+          "to_value": 78.1,
+          "evidence_tier": 2
+        },
+        {
+          "transition": "A->U",
+          "gap": 0.257,
+          "ci": [
+            0.119,
+            0.367
+          ],
+          "from_value": 78.1,
+          "to_value": 58.0,
+          "evidence_tier": 2
+        },
+        {
+          "transition": "U->E",
+          "gap": 0.159,
+          "ci": [
+            0.031,
+            0.26
+          ],
+          "from_value": 58.0,
+          "to_value": 48.8,
+          "evidence_tier": 3
+        },
+        {
+          "transition": "E->O",
+          "gap": 0.242,
+          "ci": [
+            0.081,
+            0.455
+          ],
+          "from_value": 48.8,
+          "to_value": 37.0,
+          "evidence_tier": 2
+        }
+      ],
+      "main_bottleneck": "A->U",
+      "main_gap": 0.257,
+      "verdict": "bottleneck",
+      "pattern": "A_ok_U_low",
+      "unmeasured_links": [],
+      "warnings": [
+        "naive_expectation_until_peer_model"
+      ]
+    },
+    "housing": {
+      "name_fa": "مسکن",
+      "links": {
+        "C": {
+          "value": 53.9,
+          "ci": [
+            42.3,
+            64.1
+          ],
+          "tier": 1,
+          "members": [
+            "P1"
+          ]
+        },
+        "A": {
+          "value": 15.4,
+          "ci": [
+            0.0,
+            24.0
+          ],
+          "tier": 1,
+          "members": [
+            "E4"
+          ]
+        },
+        "U": null,
+        "E": {
+          "value": 45.5,
+          "ci": [
+            42.3,
+            48.5
+          ],
+          "tier": 3,
+          "members": [
+            "aux:housing_experience",
+            "aux:housing_tenure_security"
+          ]
+        },
+        "O": null
+      },
+      "gaps": [
+        {
+          "transition": "C->A",
+          "gap": 0.714,
+          "ci": [
+            0.515,
+            0.99
+          ],
+          "from_value": 53.9,
+          "to_value": 15.4,
+          "evidence_tier": 1
+        }
+      ],
+      "main_bottleneck": "C->A",
+      "main_gap": 0.714,
+      "verdict": "bottleneck",
+      "pattern": "C_ok_A_low",
+      "unmeasured_links": [
+        "U",
+        "O"
+      ],
+      "warnings": [
+        "naive_expectation_until_peer_model"
+      ]
+    },
+    "education": {
+      "name_fa": "آموزش",
+      "links": {
+        "C": null,
+        "A": {
+          "value": 50.9,
+          "ci": [
+            14.0,
+            87.5
+          ],
+          "tier": 2,
+          "members": [
+            "H5"
+          ]
+        },
+        "U": null,
+        "E": null,
+        "O": {
+          "value": 63.0,
+          "ci": [
+            58.5,
+            67.9
+          ],
+          "tier": 2,
+          "members": [
+            "H1"
+          ]
+        }
+      },
+      "gaps": [],
+      "main_bottleneck": null,
+      "main_gap": null,
+      "verdict": "insufficient_links",
+      "pattern": null,
+      "unmeasured_links": [
+        "C",
+        "U",
+        "E"
+      ],
+      "warnings": [
+        "naive_expectation_until_peer_model"
+      ]
+    },
+    "services": {
+      "name_fa": "خدمات شهری",
+      "links": {
+        "C": {
+          "value": 40.0,
+          "ci": [
+            0.8,
+            79.2
+          ],
+          "tier": 1,
+          "members": [
+            "G2"
+          ]
+        },
+        "A": {
+          "value": 72.2,
+          "ci": [
+            61.1,
+            86.3
+          ],
+          "tier": 2,
+          "members": [
+            "P4"
+          ]
+        },
+        "U": null,
+        "E": {
+          "value": 25.4,
+          "ci": [
+            23.3,
+            28.2
+          ],
+          "tier": 1,
+          "members": [
+            "G1",
+            "N5"
+          ]
+        },
+        "O": {
+          "value": 62.1,
+          "ci": [
+            57.0,
+            67.2
+          ],
+          "tier": 2,
+          "members": [
+            "aux:health_selfrated",
+            "H4"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "transition": "C->A",
+          "gap": 0.0,
+          "ci": [
+            0.0,
+            0.118
+          ],
+          "from_value": 40.0,
+          "to_value": 72.2,
+          "evidence_tier": 1
+        },
+        {
+          "transition": "E->O",
+          "gap": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "from_value": 25.4,
+          "to_value": 62.1,
+          "evidence_tier": 1
+        }
+      ],
+      "main_bottleneck": "C->A",
+      "main_gap": 0.0,
+      "verdict": "no_clear_bottleneck",
+      "pattern": null,
+      "unmeasured_links": [
+        "U"
+      ],
+      "warnings": [
+        "naive_expectation_until_peer_model"
+      ]
+    }
+  },
+  "kqt": {
+    "K": {
+      "value": 36.3,
+      "ci": [
+        30.2,
+        44.3
+      ],
+      "n": 12,
+      "members": [
+        "H5",
+        "E2",
+        "E4",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "N1",
+        "C4",
+        "G2",
+        "R1",
+        "R3"
+      ],
+      "min_tier": 1
+    },
+    "Q": {
+      "value": 42.9,
+      "ci": [
+        40.4,
+        47.0
+      ],
+      "n": 15,
+      "members": [
+        "H1",
+        "H4",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "P5",
+        "N3",
+        "N5",
+        "C2",
+        "C5",
+        "G1",
+        "G4",
+        "R2"
+      ],
+      "min_tier": 1
+    },
+    "T": {
+      "value": null,
+      "reason": "peer_model_requires_10_neighborhoods"
+    },
+    "R": {
+      "label": null,
+      "reason": "requires_two_periods"
+    }
+  },
+  "equity": {
+    "by_ref": {
+      "H5": {
+        "spatial": {
+          "eg_top20_bottom20": 100.0,
+          "pop_share_below_40": 0.393,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "S1": {
+        "gender": {
+          "eg": 3.7,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 49.9,
+              "std_ci": [
+                46.8,
+                53.2
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 46.2,
+              "std_ci": [
+                43.1,
+                49.3
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 2.3,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 50.0,
+              "std_ci": [
+                45.1,
+                55.0
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 47.7,
+              "std_ci": [
+                45.4,
+                50.2
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "S2": {
+        "gender": {
+          "eg": 1.9,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 26.7,
+              "std_ci": [
+                18.8,
+                35.0
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 24.8,
+              "std_ci": [
+                16.8,
+                33.5
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 13.0,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 36.1,
+              "std_ci": [
+                22.3,
+                50.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 23.1,
+              "std_ci": [
+                17.2,
+                29.7
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "S3": {
+        "gender": {
+          "eg": 0.1,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 58.3,
+              "std_ci": [
+                53.3,
+                63.1
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 58.4,
+              "std_ci": [
+                53.7,
+                62.6
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 5.5,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 62.7,
+              "std_ci": [
+                55.4,
+                70.0
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 57.2,
+              "std_ci": [
+                53.5,
+                60.7
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "S4": {
+        "gender": {
+          "eg": 4.9,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 62.9,
+              "std_ci": [
+                59.9,
+                66.0
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 58.0,
+              "std_ci": [
+                54.6,
+                61.6
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 1.7,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 62.0,
+              "std_ci": [
+                56.4,
+                66.9
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 60.3,
+              "std_ci": [
+                57.7,
+                62.9
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "S5": {
+        "gender": {
+          "eg": 15.5,
+          "verdict": "unequal",
+          "disadvantaged": "female",
+          "groups": {
+            "female": {
+              "std": 40.9,
+              "std_ci": [
+                37.9,
+                43.8
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 56.4,
+              "std_ci": [
+                53.1,
+                59.6
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 1.7,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 49.4,
+              "std_ci": [
+                44.2,
+                54.6
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 47.7,
+              "std_ci": [
+                45.1,
+                50.3
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "P1": {
+        "spatial": {
+          "eg_top20_bottom20": 54.2,
+          "pop_share_below_40": 0.221,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "P3": {
+        "spatial": {
+          "eg_top20_bottom20": 24.8,
+          "pop_share_below_40": 0.935,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "P5": {
+        "spatial": {
+          "eg_top20_bottom20": 70.7,
+          "pop_share_below_40": 0.092,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "N1": {
+        "spatial": {
+          "eg_top20_bottom20": 40.6,
+          "pop_share_below_40": 0.889,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "N3": {
+        "spatial": {
+          "eg_top20_bottom20": 33.4,
+          "pop_share_below_40": 0.889,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "N4": {
+        "spatial": {
+          "eg_top20_bottom20": 60.0,
+          "pop_share_below_40": 0.0,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "C4": {
+        "spatial": {
+          "eg_top20_bottom20": 100.0,
+          "pop_share_below_40": 0.756,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "C5": {
+        "gender": {
+          "eg": 13.3,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 29.8,
+              "std_ci": [
+                12.3,
+                47.6
+              ],
+              "n": 23
+            },
+            "male": {
+              "std": 43.1,
+              "std_ci": [
+                22.8,
+                63.2
+              ],
+              "n": 21
+            }
+          }
+        },
+        "age": {
+          "verdict": "insufficient_data",
+          "groups": {
+            "under_30": {
+              "std": 36.1,
+              "std_ci": [
+                22.3,
+                50.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": null,
+              "std_ci": null,
+              "n": 0
+            }
+          }
+        }
+      },
+      "R1": {
+        "spatial": {
+          "eg_top20_bottom20": 19.6,
+          "pop_share_below_40": 1.0,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "R2": {
+        "spatial": {
+          "eg_top20_bottom20": 38.3,
+          "pop_share_below_40": 0.243,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "R3": {
+        "spatial": {
+          "eg_top20_bottom20": 100.0,
+          "pop_share_below_40": 0.472,
+          "hexes": 15,
+          "verdict": "spatial_signal",
+          "note_fa": "هگز گروه اجتماعی نیست؛ فقط برای نشانیدهی ممیزی میدانی"
+        }
+      },
+      "aux:green_use": {
+        "gender": {
+          "eg": 1.1,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 22.0,
+              "std_ci": [
+                19.3,
+                25.0
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 20.9,
+              "std_ci": [
+                17.5,
+                24.3
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 0.4,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 21.2,
+              "std_ci": [
+                16.7,
+                26.1
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 21.6,
+              "std_ci": [
+                19.2,
+                23.9
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:green_experience": {
+        "gender": {
+          "eg": 1.3,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 36.4,
+              "std_ci": [
+                32.3,
+                40.7
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 35.1,
+              "std_ci": [
+                30.8,
+                39.6
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 1.8,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 37.2,
+              "std_ci": [
+                32.2,
+                42.6
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 35.4,
+              "std_ci": [
+                31.9,
+                39.0
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:transit_use": {
+        "gender": {
+          "eg": 3.6,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 59.7,
+              "std_ci": [
+                51.1,
+                68.9
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 56.1,
+              "std_ci": [
+                47.1,
+                66.0
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 14.1,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 69.2,
+              "std_ci": [
+                54.5,
+                82.4
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 55.1,
+              "std_ci": [
+                47.3,
+                62.3
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:transit_experience": {
+        "gender": {
+          "eg": 4.9,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 46.5,
+              "std_ci": [
+                42.5,
+                50.6
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 51.4,
+              "std_ci": [
+                46.7,
+                55.4
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 4.9,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 52.7,
+              "std_ci": [
+                46.3,
+                59.0
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 47.8,
+              "std_ci": [
+                44.5,
+                50.9
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:housing_tenure_security": {
+        "gender": {
+          "eg": 0.3,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 38.4,
+              "std_ci": [
+                34.2,
+                42.8
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 38.7,
+              "std_ci": [
+                34.3,
+                43.3
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 2.5,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 36.5,
+              "std_ci": [
+                29.4,
+                42.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 39.0,
+              "std_ci": [
+                35.6,
+                42.9
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:housing_experience": {
+        "gender": {
+          "eg": 1.5,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 51.8,
+              "std_ci": [
+                47.8,
+                55.8
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 53.3,
+              "std_ci": [
+                49.5,
+                57.6
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 3.0,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 54.9,
+              "std_ci": [
+                48.3,
+                60.8
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 51.9,
+              "std_ci": [
+                48.6,
+                55.1
+              ],
+              "n": 176
+            }
+          }
+        }
+      },
+      "aux:health_selfrated": {
+        "gender": {
+          "eg": 0.9,
+          "verdict": "no_significant_inequality",
+          "disadvantaged": null,
+          "groups": {
+            "female": {
+              "std": 62.7,
+              "std_ci": [
+                58.7,
+                66.6
+              ],
+              "n": 118
+            },
+            "male": {
+              "std": 61.8,
+              "std_ci": [
+                57.1,
+                66.0
+              ],
+              "n": 102
+            }
+          }
+        },
+        "age": {
+          "eg": 6.8,
+          "verdict": "insufficient_n",
+          "disadvantaged": null,
+          "groups": {
+            "under_30": {
+              "std": 67.7,
+              "std_ci": [
+                61.4,
+                74.7
+              ],
+              "n": 44
+            },
+            "over_30": {
+              "std": 60.9,
+              "std_ci": [
+                57.5,
+                64.0
+              ],
+              "n": 176
+            }
+          }
+        }
+      }
+    },
+    "unequal": [
+      {
+        "ref": "S5",
+        "group": "gender",
+        "disadvantaged": "female",
+        "eg": 15.5
+      }
+    ],
+    "rule_fa": "حکم نابرابر: اختلاف ≥ ۱۵، n هر گروه ≥ ۵۰، بازههای اطمینان ناهمپوشان، روش یکسان"
+  },
+  "diagnoses": [
+    {
+      "diagnosis_id": "D-01-green_space",
+      "domain": "green_space",
+      "domain_fa": "فضای سبز",
+      "pattern": "C_low_A_low",
+      "chain_break": "C_low",
+      "chain_break_fa": "کمبود ظرفیت",
+      "severity": 0.669,
+      "gap_ci": null,
+      "verdict": "bottleneck",
+      "population_affected_share": 0.889,
+      "equity": [],
+      "evidence_level": 2,
+      "evidence_required": 3,
+      "priority": {
+        "P": 0.716,
+        "P_eq": 0.716,
+        "equity_penalty": 0.0,
+        "components": {
+          "severity": 0.669,
+          "population": 0.8891603329714078,
+          "leverage": 1.0,
+          "feasibility": 0.3
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "H-GS-00",
+          "text_fa": "فضای سبز عمومی کافی در محدوده وجود ندارد.",
+          "support": 2,
+          "against": 1,
+          "untested": 0,
+          "signals": [
+            {
+              "ref": "N1",
+              "value": 33.06,
+              "result": "supports"
+            },
+            {
+              "ref": "aux:osm_green_share",
+              "value": 48.19,
+              "result": "against"
+            },
+            {
+              "ref": "P3",
+              "value": 6.45,
+              "result": "supports"
+            }
+          ]
+        }
+      ],
+      "family_key": "C_low_A_low",
+      "family": {
+        "name_fa": "سرمایهگذاری کالبدی/خدمتی",
+        "examples": [
+          "ایجاد یا توسعه خدمت/فضا",
+          "تملک و تغییر کاربری"
+        ],
+        "cost_band": "high",
+        "reversibility": "low",
+        "feasibility": 0.3,
+        "physical": true,
+        "maintenance_required": true,
+        "owners": [
+          "شهرداری منطقه",
+          "سازمان مرتبط"
+        ],
+        "pilot_design": "staged_rollout_with_comparison"
+      },
+      "action_mode": "field_audit_first",
+      "queue": "actionable",
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "risk",
+          "note_fa": "بار هزینه مسکن بالا: خطر رانده شدن ساکنان پس از ارتقای کالبدی"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "risk"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "plan_required"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "single_owner_required"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "fail",
+          "note_fa": "سطح شواهد 2 کمتر از سطح لازم 3 برای این هزینه"
+        }
+      ],
+      "members_low_link": [
+        "N1"
+      ]
+    },
+    {
+      "diagnosis_id": "D-02-housing",
+      "domain": "housing",
+      "domain_fa": "مسکن",
+      "pattern": "C_ok_A_low",
+      "chain_break": "C->A",
+      "chain_break_fa": "ظرفیت → دسترسی",
+      "severity": 0.714,
+      "gap_ci": [
+        0.515,
+        0.99
+      ],
+      "verdict": "bottleneck",
+      "population_affected_share": null,
+      "equity": [],
+      "evidence_level": 1,
+      "evidence_required": 2,
+      "priority": {
+        "P": 0.695,
+        "P_eq": 0.695,
+        "equity_penalty": 0.0,
+        "components": {
+          "severity": 0.714,
+          "population": null,
+          "leverage": 1.0,
+          "feasibility": 0.6
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "H-HO-01",
+          "text_fa": "بار هزینه، دسترسی به مسکن مناسب را محدود کرده است.",
+          "support": 1,
+          "against": 0,
+          "untested": 0,
+          "signals": [
+            {
+              "ref": "E4",
+              "value": 15.37,
+              "result": "supports"
+            }
+          ]
+        }
+      ],
+      "family_key": "C_ok_A_low",
+      "family": {
+        "name_fa": "اتصال، مسیر و بازتوزیع خدمت",
+        "examples": [
+          "اصلاح مسیر پیاده",
+          "گشایش ورودی جدید",
+          "ساعات کاری توسعهیافته"
+        ],
+        "cost_band": "medium",
+        "reversibility": "medium",
+        "feasibility": 0.6,
+        "physical": true,
+        "maintenance_required": true,
+        "owners": [
+          "معاونت حملونقل و ترافیک"
+        ],
+        "pilot_design": "before_after_with_matched_comparison"
+      },
+      "action_mode": "field_audit_first",
+      "queue": "actionable",
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "risk",
+          "note_fa": "بار هزینه مسکن بالا: خطر رانده شدن ساکنان پس از ارتقای کالبدی"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "caution"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "plan_required"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "pass"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "fail",
+          "note_fa": "سطح شواهد 1 کمتر از سطح لازم 2 برای این هزینه"
+        }
+      ],
+      "members_low_link": [
+        "E4"
+      ]
+    },
+    {
+      "diagnosis_id": "D-03-transport",
+      "domain": "transport",
+      "domain_fa": "حملونقل",
+      "pattern": "A_ok_U_low",
+      "chain_break": "A->U",
+      "chain_break_fa": "دسترسی → استفاده",
+      "severity": 0.257,
+      "gap_ci": [
+        0.119,
+        0.367
+      ],
+      "verdict": "bottleneck",
+      "population_affected_share": null,
+      "equity": [],
+      "evidence_level": 2,
+      "evidence_required": 1,
+      "priority": {
+        "P": 0.535,
+        "P_eq": 0.535,
+        "equity_penalty": 0.0,
+        "components": {
+          "severity": 0.257,
+          "population": null,
+          "leverage": 0.8,
+          "feasibility": 0.8
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "H-TR-02",
+          "text_fa": "فراوانی یا پوشش سرویس برای نیاز سفر کافی نیست.",
+          "support": 1,
+          "against": 0,
+          "untested": 0,
+          "signals": [
+            {
+              "ref": "R2",
+              "value": 36.97,
+              "result": "supports"
+            }
+          ]
+        }
+      ],
+      "family_key": "A_ok_U_low",
+      "family": {
+        "name_fa": "کاهش اصطکاک، برنامهریزی فعالیت و اطلاعرسانی",
+        "examples": [
+          "برنامه فعالیت محلی",
+          "اطلاعرسانی هدفمند",
+          "حذف موانع ورود"
+        ],
+        "cost_band": "low",
+        "reversibility": "high",
+        "feasibility": 0.8,
+        "physical": false,
+        "maintenance_required": false,
+        "owners": [
+          "دفتر تسهیلگری محله"
+        ],
+        "pilot_design": "before_after_with_matched_comparison"
+      },
+      "action_mode": "pilot",
+      "queue": "actionable",
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "pass"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "pass"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "pass"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "pass"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "pass",
+          "note_fa": null
+        }
+      ],
+      "members_low_link": [
+        "aux:transit_use"
+      ]
+    }
+  ],
+  "decision_cards": [
+    {
+      "diagnosis_id": "D-01-green_space",
+      "1_problem": "یافته: در دامنه فضای سبز، ظرفیت (C) و دسترسی (A) هر دو پایینتر از آستانهاند؛ کمبود ظرفیت 67٪ نسبت به سقف مقیاس.",
+      "2_address": {
+        "neighborhood": "محله مصنوعی نمونه (داده ساختگی)",
+        "domain": "فضای سبز",
+        "period": "2026Q4",
+        "groups": null
+      },
+      "3_chain_break": "C_low",
+      "4_severity": {
+        "gap": 0.669,
+        "ci": null,
+        "peer_rank": null
+      },
+      "5_population_affected": 0.889,
+      "6_equity": "حکم نابرابری صادر نشد (یا داده گروهی کافی نیست)",
+      "7_evidence_level": {
+        "level": 2,
+        "required_for_cost": 3,
+        "reason_fa": "حداقل سطح اتکای دو حلقه گذار"
+      },
+      "8_hypotheses": [
+        {
+          "id": "H-GS-00",
+          "text_fa": "فرضیه: فضای سبز عمومی کافی در محدوده وجود ندارد.",
+          "support": 2,
+          "against": 1,
+          "untested": 0
+        }
+      ],
+      "9_intervention": {
+        "family_fa": "سرمایهگذاری کالبدی/خدمتی",
+        "examples": [
+          "ایجاد یا توسعه خدمت/فضا",
+          "تملک و تغییر کاربری"
+        ],
+        "cost_band": "high",
+        "reversibility": "low",
+        "mode_fa": "ابتدا ممیزی میدانی هدفمند؛ اقدام اجرایی پس از ارتقای سطح شواهد",
+        "queue": "actionable"
+      },
+      "10_test_design": {
+        "design": "staged_rollout_with_comparison",
+        "baseline_weeks": 2,
+        "comparison": "۲ محله/فضای همتای مشابه بدون مداخله",
+        "target_indicators": [
+          "N1"
+        ]
+      },
+      "11_stop_rules": [
+        "هیچ مرحله سرمایهگذاری بعدی بدون ارزیابی مرحله اول با گروه مقایسه آغاز نشود."
+      ],
+      "12_owner_and_time": {
+        "owners": [
+          "شهرداری منطقه",
+          "سازمان مرتبط"
+        ],
+        "review_date": "2027-03-31",
+        "note_fa": "مالک واحد اجرا باید پیش از شروع تعیین شود"
+      },
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "risk",
+          "note_fa": "بار هزینه مسکن بالا: خطر رانده شدن ساکنان پس از ارتقای کالبدی"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "risk"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "plan_required"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "single_owner_required"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "fail",
+          "note_fa": "سطح شواهد 2 کمتر از سطح لازم 3 برای این هزینه"
+        }
+      ],
+      "tone_rule_fa": "این کارت فرضیه و پیشنهاد آزمون است، نه اثبات علّی."
+    },
+    {
+      "diagnosis_id": "D-02-housing",
+      "1_problem": "یافته: در دامنه مسکن، گذار ظرفیت → دسترسی شکاف نسبی 71٪ دارد (bottleneck).",
+      "2_address": {
+        "neighborhood": "محله مصنوعی نمونه (داده ساختگی)",
+        "domain": "مسکن",
+        "period": "2026Q4",
+        "groups": null
+      },
+      "3_chain_break": "C->A",
+      "4_severity": {
+        "gap": 0.714,
+        "ci": [
+          0.515,
+          0.99
+        ],
+        "peer_rank": null
+      },
+      "5_population_affected": null,
+      "6_equity": "حکم نابرابری صادر نشد (یا داده گروهی کافی نیست)",
+      "7_evidence_level": {
+        "level": 1,
+        "required_for_cost": 2,
+        "reason_fa": "حداقل سطح اتکای دو حلقه گذار"
+      },
+      "8_hypotheses": [
+        {
+          "id": "H-HO-01",
+          "text_fa": "فرضیه: بار هزینه، دسترسی به مسکن مناسب را محدود کرده است.",
+          "support": 1,
+          "against": 0,
+          "untested": 0
+        }
+      ],
+      "9_intervention": {
+        "family_fa": "اتصال، مسیر و بازتوزیع خدمت",
+        "examples": [
+          "اصلاح مسیر پیاده",
+          "گشایش ورودی جدید",
+          "ساعات کاری توسعهیافته"
+        ],
+        "cost_band": "medium",
+        "reversibility": "medium",
+        "mode_fa": "ابتدا ممیزی میدانی هدفمند؛ اقدام اجرایی پس از ارتقای سطح شواهد",
+        "queue": "actionable"
+      },
+      "10_test_design": {
+        "design": "before_after_with_matched_comparison",
+        "baseline_weeks": 2,
+        "comparison": "۲ محله/فضای همتای مشابه بدون مداخله",
+        "target_indicators": [
+          "E4"
+        ]
+      },
+      "11_stop_rules": [
+        "اگر سهم جمعیت در دسترس پس از اجرا کمتر از ۱۰ امتیاز افزایش یافت، طرح بازبینی شود."
+      ],
+      "12_owner_and_time": {
+        "owners": [
+          "معاونت حملونقل و ترافیک"
+        ],
+        "review_date": "2027-03-31",
+        "note_fa": null
+      },
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "risk",
+          "note_fa": "بار هزینه مسکن بالا: خطر رانده شدن ساکنان پس از ارتقای کالبدی"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "caution"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "plan_required"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "pass"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "fail",
+          "note_fa": "سطح شواهد 1 کمتر از سطح لازم 2 برای این هزینه"
+        }
+      ],
+      "tone_rule_fa": "این کارت فرضیه و پیشنهاد آزمون است، نه اثبات علّی."
+    },
+    {
+      "diagnosis_id": "D-03-transport",
+      "1_problem": "یافته: در دامنه حملونقل، گذار دسترسی → استفاده شکاف نسبی 26٪ دارد (bottleneck).",
+      "2_address": {
+        "neighborhood": "محله مصنوعی نمونه (داده ساختگی)",
+        "domain": "حملونقل",
+        "period": "2026Q4",
+        "groups": null
+      },
+      "3_chain_break": "A->U",
+      "4_severity": {
+        "gap": 0.257,
+        "ci": [
+          0.119,
+          0.367
+        ],
+        "peer_rank": null
+      },
+      "5_population_affected": null,
+      "6_equity": "حکم نابرابری صادر نشد (یا داده گروهی کافی نیست)",
+      "7_evidence_level": {
+        "level": 2,
+        "required_for_cost": 1,
+        "reason_fa": "حداقل سطح اتکای دو حلقه گذار"
+      },
+      "8_hypotheses": [
+        {
+          "id": "H-TR-02",
+          "text_fa": "فرضیه: فراوانی یا پوشش سرویس برای نیاز سفر کافی نیست.",
+          "support": 1,
+          "against": 0,
+          "untested": 0
+        }
+      ],
+      "9_intervention": {
+        "family_fa": "کاهش اصطکاک، برنامهریزی فعالیت و اطلاعرسانی",
+        "examples": [
+          "برنامه فعالیت محلی",
+          "اطلاعرسانی هدفمند",
+          "حذف موانع ورود"
+        ],
+        "cost_band": "low",
+        "reversibility": "high",
+        "mode_fa": "پایلوت سبک و برگشتپذیر",
+        "queue": "actionable"
+      },
+      "10_test_design": {
+        "design": "before_after_with_matched_comparison",
+        "baseline_weeks": 2,
+        "comparison": "۲ محله/فضای همتای مشابه بدون مداخله",
+        "target_indicators": [
+          "aux:transit_use"
+        ]
+      },
+      "11_stop_rules": [
+        "اگر شاخص استفاده پس از ۸ هفته حداقل ۱۵٪ افزایش نیافت، بسته مداخله بازنگری شود."
+      ],
+      "12_owner_and_time": {
+        "owners": [
+          "دفتر تسهیلگری محله"
+        ],
+        "review_date": "2027-03-31",
+        "note_fa": null
+      },
+      "filters": [
+        {
+          "filter": "displacement",
+          "result": "pass"
+        },
+        {
+          "filter": "labeling",
+          "result": "pass_with_framing",
+          "note_fa": "نسخه عمومی راهحلمحور و بدون رتبه"
+        },
+        {
+          "filter": "reversibility",
+          "result": "pass"
+        },
+        {
+          "filter": "equity",
+          "result": "pass",
+          "groups": null
+        },
+        {
+          "filter": "maintenance",
+          "result": "pass"
+        },
+        {
+          "filter": "institutional_conflict",
+          "result": "pass"
+        },
+        {
+          "filter": "insufficient_evidence",
+          "result": "pass",
+          "note_fa": null
+        }
+      ],
+      "tone_rule_fa": "این کارت فرضیه و پیشنهاد آزمون است، نه اثبات علّی."
+    }
+  ],
+  "conflicts": [
+    {
+      "a": "N1",
+      "b": "aux:osm_green_share",
+      "std_a": 33.06,
+      "std_b": 48.19,
+      "diff": 15.1,
+      "note_fa": "NDVI ماهوارهای در برابر سهم مساحت پارکهای OSM",
+      "type": "convergent",
+      "severity": 0.15,
+      "resolution_status": "n/a"
+    },
+    {
+      "a": "S5",
+      "b": "P5",
+      "std_a": 48.07,
+      "std_b": 69.91,
+      "diff": 21.8,
+      "note_fa": "امنیت ادراکی پیمایش در برابر بینظمی تصویر خیابان (جهت هر دو: بالاتر = بهتر)",
+      "type": "convergent",
+      "severity": 0.22,
+      "resolution_status": "n/a"
+    },
+    {
+      "a": "G1",
+      "b": "N5",
+      "std_a": 50.78,
+      "std_b": 0.0,
+      "diff": 50.8,
+      "note_fa": "پاسخگویی کل در برابر پاسخگویی پسماند/آب",
+      "type": "direction_disagreement",
+      "severity": 0.51,
+      "resolution_status": "open"
+    },
+    {
+      "a": "E2",
+      "b": "aux:admin:E2",
+      "std_a": 2.32,
+      "std_b": 79.31,
+      "diff": 77.0,
+      "note_fa": "مقدار اداری در برابر روش داده باز",
+      "type": "direction_disagreement",
+      "severity": 0.77,
+      "resolution_status": "open"
+    }
+  ],
+  "evidence_graph_summary": {
+    "nodes": 69,
+    "edges": 89,
+    "conflicts_open": 2,
+    "convergent_pairs": 2
+  },
+  "data_gaps": [
+    {
+      "indicator_id": "H2",
+      "name_fa": "مهارت و اشتغالپذیری",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    },
+    {
+      "indicator_id": "H3",
+      "name_fa": "اشتغال پایدار",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    },
+    {
+      "indicator_id": "E1",
+      "name_fa": "رفاه/درآمد پروکسی",
+      "status": "computed",
+      "reason": "not_standardized",
+      "registry_status": "proxy",
+      "needs": [
+        {
+          "connector": "listings_upload",
+          "need_fa": "آگهیهای مسکن (CSV یا خروجی استخراج AI) + درآمد پروکسی در config",
+          "upload_kind": "listings"
+        }
+      ]
+    },
+    {
+      "indicator_id": "E3",
+      "name_fa": "اشتغال محلی",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    },
+    {
+      "indicator_id": "E5",
+      "name_fa": "مالکیت محلی کسبوکار",
+      "status": "null_no_data",
+      "reason": "field_survey_required",
+      "registry_status": "unmeasured",
+      "needs": [
+        {
+          "connector": "business_survey",
+          "need_fa": "پیمایش کسبوکار",
+          "upload_kind": null
+        }
+      ]
+    },
+    {
+      "indicator_id": "C1",
+      "name_fa": "هویت و میراث",
+      "status": "null_no_data",
+      "reason": "no_data",
+      "registry_status": "proxy",
+      "needs": [
+        {
+          "connector": "overpass",
+          "need_fa": "OSM/Overpass (اتصال اینترنت یا mirror داخلی)",
+          "upload_kind": null
+        }
+      ]
+    },
+    {
+      "indicator_id": "G3",
+      "name_fa": "هماهنگی بیندستگاهی",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    },
+    {
+      "indicator_id": "G5",
+      "name_fa": "ظرفیت اجرا",
+      "status": "null_quality_block",
+      "reason": "too_few_records",
+      "registry_status": "proxy",
+      "needs": [
+        {
+          "connector": "projects_upload",
+          "need_fa": "اسناد بودجه/صورتجلسات → nscope extract --kind projects",
+          "upload_kind": "projects"
+        }
+      ]
+    },
+    {
+      "indicator_id": "R4",
+      "name_fa": "پیوند با بیرون محله",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    },
+    {
+      "indicator_id": "R5",
+      "name_fa": "جریانهای اقتصادی",
+      "status": "null_no_data",
+      "reason": "not_implemented",
+      "registry_status": "planned",
+      "needs": [
+        {
+          "connector": "admin_values",
+          "need_fa": "مقدار اداری تأییدشده دستگاه مسئول (templates/data/admin_values.csv)",
+          "upload_kind": "admin_values"
+        }
+      ]
+    }
+  ],
+  "boundary_sensitivity": {
+    "scenarios_m": {
+      "restricted": -100,
+      "extended": 300
+    },
+    "threshold": 10,
+    "by_indicator": {
+      "H1": {
+        "base": 63.01,
+        "restricted": 66.09,
+        "extended": 63.01,
+        "max_delta": 3.1,
+        "sensitive": false
+      },
+      "H4": {
+        "base": 62.0,
+        "restricted": 62.0,
+        "extended": 62.0,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "H5": {
+        "base": 50.87,
+        "restricted": 47.62,
+        "extended": 76.68,
+        "max_delta": 25.8,
+        "sensitive": true
+      },
+      "S1": {
+        "base": 48.2,
+        "restricted": 47.65,
+        "extended": 48.2,
+        "max_delta": 0.6,
+        "sensitive": false
+      },
+      "S2": {
+        "base": 25.79,
+        "restricted": 24.9,
+        "extended": 25.79,
+        "max_delta": 0.9,
+        "sensitive": false
+      },
+      "S3": {
+        "base": 58.35,
+        "restricted": 57.97,
+        "extended": 58.35,
+        "max_delta": 0.4,
+        "sensitive": false
+      },
+      "S4": {
+        "base": 60.63,
+        "restricted": 60.06,
+        "extended": 60.63,
+        "max_delta": 0.6,
+        "sensitive": false
+      },
+      "S5": {
+        "base": 48.07,
+        "restricted": 47.96,
+        "extended": 48.07,
+        "max_delta": 0.1,
+        "sensitive": false
+      },
+      "E2": {
+        "base": 2.32,
+        "restricted": 3.11,
+        "extended": 0.0,
+        "max_delta": 2.3,
+        "sensitive": false
+      },
+      "E4": {
+        "base": 15.37,
+        "restricted": 17.81,
+        "extended": 15.37,
+        "max_delta": 2.4,
+        "sensitive": false
+      },
+      "P1": {
+        "base": 53.94,
+        "restricted": 46.41,
+        "extended": 61.1,
+        "max_delta": 7.5,
+        "sensitive": false
+      },
+      "P2": {
+        "base": 78.09,
+        "restricted": 74.95,
+        "extended": 64.81,
+        "max_delta": 13.3,
+        "sensitive": true
+      },
+      "P3": {
+        "base": 6.45,
+        "restricted": 14.95,
+        "extended": 19.84,
+        "max_delta": 13.4,
+        "sensitive": true
+      },
+      "P4": {
+        "base": 72.17,
+        "restricted": 67.49,
+        "extended": 73.97,
+        "max_delta": 4.7,
+        "sensitive": false
+      },
+      "P5": {
+        "base": 69.91,
+        "restricted": 67.06,
+        "extended": 67.44,
+        "max_delta": 2.8,
+        "sensitive": false
+      },
+      "N1": {
+        "base": 33.06,
+        "restricted": 30.83,
+        "extended": null,
+        "max_delta": 2.2,
+        "sensitive": false
+      },
+      "N2": {
+        "base": 43.03,
+        "restricted": 43.03,
+        "extended": 43.03,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "N3": {
+        "base": 33.53,
+        "restricted": 27.41,
+        "extended": 39.52,
+        "max_delta": 6.1,
+        "sensitive": false
+      },
+      "N4": {
+        "base": 88.2,
+        "restricted": 95.89,
+        "extended": 85.71,
+        "max_delta": 7.7,
+        "sensitive": false
+      },
+      "N5": {
+        "base": 0.0,
+        "restricted": 0.0,
+        "extended": 0.0,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "C2": {
+        "base": 25.0,
+        "restricted": 25.0,
+        "extended": 25.0,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "C3": {
+        "base": 75.75,
+        "restricted": 74.54,
+        "extended": 75.75,
+        "max_delta": 1.2,
+        "sensitive": false
+      },
+      "C4": {
+        "base": 24.39,
+        "restricted": 5.93,
+        "extended": 19.72,
+        "max_delta": 18.5,
+        "sensitive": true
+      },
+      "C5": {
+        "base": 36.14,
+        "restricted": 40.14,
+        "extended": 36.14,
+        "max_delta": 4.0,
+        "sensitive": false
+      },
+      "G1": {
+        "base": 50.78,
+        "restricted": 49.48,
+        "extended": 51.36,
+        "max_delta": 1.3,
+        "sensitive": false
+      },
+      "G2": {
+        "base": 40.0,
+        "restricted": 40.0,
+        "extended": 40.0,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "G4": {
+        "base": 25.0,
+        "restricted": 25.0,
+        "extended": 25.0,
+        "max_delta": 0.0,
+        "sensitive": false
+      },
+      "R1": {
+        "base": 25.99,
+        "restricted": 25.99,
+        "extended": 26.77,
+        "max_delta": 0.8,
+        "sensitive": false
+      },
+      "R2": {
+        "base": 36.97,
+        "restricted": 40.85,
+        "extended": 36.13,
+        "max_delta": 3.9,
+        "sensitive": false
+      },
+      "R3": {
+        "base": 32.57,
+        "restricted": 18.01,
+        "extended": 44.53,
+        "max_delta": 14.6,
+        "sensitive": true
+      }
+    },
+    "sensitive": [
+      "C4",
+      "H5",
+      "P2",
+      "P3",
+      "R3"
+    ],
+    "errors": {},
+    "message_fa": "تشخیص شاخصهای حساس به مرز پیش از تصمیم اجرایی باید با مرز مورد توافق شهرداری بازبینی شود."
+  },
+  "calibration": {
+    "P5": {
+      "n": 30,
+      "spearman": 0.606,
+      "cv_rmse": 0.226,
+      "status": "passed",
+      "tier_after": 3
+    }
+  },
+  "suppressed": []
+}

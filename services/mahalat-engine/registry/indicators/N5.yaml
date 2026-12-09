@@ -1,0 +1,30 @@
+id: N5
+capital: N
+role: experience
+chain_link: E
+domain: services
+name_fa: آب و پسماند
+name_en: water_waste
+unit: share_closed_3d
+direction: positive
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: admin
+  connector: complaints_upload
+  sla_days: 30
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: true
+notes_fa: سهم شکایات پسماند/آب بستهشده در ۳ روز (سامانه ۱۳۷).

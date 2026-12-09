@@ -1,0 +1,40 @@
+# زنجیره ظرفیت → دسترسی → استفاده → تجربه → پیامد در سطح دامنه خدمتی (بخش ۱۷ سند)
+low_threshold: 40
+ok_threshold: 50
+mc_draws: 2000
+domains:
+  green_space:
+    name_fa: فضای سبز
+    C: [N1]
+    A: [P3]
+    U: ["aux:green_use"]
+    E: ["aux:green_experience", S5, P5]
+    O: []
+  transport:
+    name_fa: حملونقل
+    C: [R3]
+    A: [P2]
+    U: ["aux:transit_use"]
+    E: ["aux:transit_experience"]
+    O: [R2]
+  housing:
+    name_fa: مسکن
+    C: [P1]
+    A: [E4]
+    U: []
+    E: ["aux:housing_experience", "aux:housing_tenure_security"]
+    O: []
+  education:
+    name_fa: آموزش
+    C: []
+    A: [H5]
+    U: []
+    E: []
+    O: [H1]
+  services:
+    name_fa: خدمات شهری
+    C: [G2]
+    A: [P4]
+    U: []
+    E: [G1, N5]
+    O: ["aux:health_selfrated", H4]

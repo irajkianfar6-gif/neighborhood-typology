@@ -1,0 +1,30 @@
+id: C1
+capital: C
+role: capacity
+chain_link: C
+domain: culture
+name_fa: هویت و میراث
+name_en: heritage
+unit: sites_per_km2
+direction: positive
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: network_model
+  connector: overpass
+  sla_days: 90
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: تراکم عناصر تاریخی/میراثی OSM در محله و حاشیه ۳۰۰ متری.

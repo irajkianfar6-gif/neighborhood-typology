@@ -1,0 +1,90 @@
+# کتابخانه خانواده مداخله و فرضیه (بخش ۲۰ سند). هزینه: low | low_to_medium | medium | high
+weights: {severity: 0.35, population: 0.25, leverage: 0.20, feasibility: 0.20}
+beta_equity: 0.5
+evidence_required: {low: 1, low_to_medium: 2, medium: 2, high: 3}
+families:
+  C_low_A_low:
+    name_fa: سرمایهگذاری کالبدی/خدمتی
+    examples: [ایجاد یا توسعه خدمت/فضا, تملک و تغییر کاربری]
+    cost_band: high
+    reversibility: low
+    feasibility: 0.3
+    physical: true
+    maintenance_required: true
+    owners: [شهرداری منطقه, سازمان مرتبط]
+    pilot_design: staged_rollout_with_comparison
+  C_ok_A_low:
+    name_fa: اتصال، مسیر و بازتوزیع خدمت
+    examples: [اصلاح مسیر پیاده, گشایش ورودی جدید, ساعات کاری توسعهیافته]
+    cost_band: medium
+    reversibility: medium
+    feasibility: 0.6
+    physical: true
+    maintenance_required: true
+    owners: [معاونت حملونقل و ترافیک]
+    pilot_design: before_after_with_matched_comparison
+  A_ok_U_low:
+    name_fa: کاهش اصطکاک، برنامهریزی فعالیت و اطلاعرسانی
+    examples: [برنامه فعالیت محلی, اطلاعرسانی هدفمند, حذف موانع ورود]
+    cost_band: low
+    reversibility: high
+    feasibility: 0.8
+    physical: false
+    maintenance_required: false
+    owners: [دفتر تسهیلگری محله]
+    pilot_design: before_after_with_matched_comparison
+  U_ok_E_low:
+    name_fa: کیفیت، امنیت، نگهداری و مدیریت
+    examples: [روشنایی هدفمند, پاکسازی و نگهداری, فعالسازی لبه]
+    cost_band: low_to_medium
+    reversibility: high
+    feasibility: 0.7
+    physical: false
+    maintenance_required: true
+    owners: [شهرداری ناحیه]
+    pilot_design: before_after_with_matched_comparison
+  E_ok_O_low:
+    name_fa: مکمل اجتماعی/اقتصادی/نهادی
+    examples: [برنامه سلامت محلهمحور, پیوند با فرصت شغلی]
+    cost_band: medium
+    reversibility: medium
+    feasibility: 0.5
+    physical: false
+    maintenance_required: false
+    owners: [معاونت اجتماعی, دستگاه همکار]
+    pilot_design: stepped_wedge
+hypotheses:
+  green_space:C_low:
+    - {id: H-GS-00, text_fa: "فضای سبز عمومی کافی در محدوده وجود ندارد.", signals: [{ref: N1, cond: lt, value: 40}, {ref: "aux:osm_green_share", cond: lt, value: 40}, {ref: P3, cond: lt, value: 40}]}
+  transport:C_low:
+    - {id: H-TR-00, text_fa: "پوشش ایستگاه/سرویس حملونقل عمومی ناکافی است.", signals: [{ref: R3, cond: lt, value: 40}]}
+  housing:C_low:
+    - {id: H-HO-00, text_fa: "کیفیت کالبدی موجودی مسکن پایین است.", signals: [{ref: P1, cond: lt, value: 40}]}
+  green_space:A->U:
+    - {id: H-GS-02, text_fa: "کیفیت تجربه و احساس امنیت مانع استفاده است.", signals: [{ref: S5, cond: lt, value: 50}, {ref: P5, cond: lt, value: 50}, {ref: "aux:green_experience", cond: lt, value: 50}]}
+    - {id: H-GS-05, text_fa: "کمبود برنامه و فعالیت، انگیزه حضور را کم کرده است.", signals: [{ref: C2, cond: lt, value: 40}]}
+    - {id: H-GS-07, text_fa: "مسیر دسترسی پیاده به فضا ناامن یا ناپیوسته است.", signals: [{ref: P2, cond: lt, value: 50}]}
+  green_space:C->A:
+    - {id: H-GS-01, text_fa: "فضاهای سبز موجود از نظر شبکهای دور یا بسته هستند.", signals: [{ref: P2, cond: lt, value: 50}]}
+  green_space:U->E:
+    - {id: H-GS-03, text_fa: "نگهداری و پاکیزگی فضا پایین است.", signals: [{ref: P5, cond: lt, value: 50}, {ref: N5, cond: lt, value: 50}]}
+  transport:C->A:
+    - {id: H-TR-01, text_fa: "ایستگاه هست اما مسیر پیاده تا آن کیفیت ندارد.", signals: [{ref: P2, cond: lt, value: 50}]}
+  transport:A->U:
+    - {id: H-TR-02, text_fa: "فراوانی یا پوشش سرویس برای نیاز سفر کافی نیست.", signals: [{ref: R2, cond: lt, value: 50}]}
+  transport:U->E:
+    - {id: H-TR-03, text_fa: "تجربه سفر (ازدحام، تأخیر، امنیت) ضعیف است.", signals: [{ref: S5, cond: lt, value: 50}]}
+  housing:C->A:
+    - {id: H-HO-01, text_fa: "بار هزینه، دسترسی به مسکن مناسب را محدود کرده است.", signals: [{ref: E4, cond: lt, value: 40}]}
+  services:C->A:
+    - {id: H-SV-01, text_fa: "پروژهها به خدمات در دسترس پیاده تبدیل نشدهاند.", signals: [{ref: G4, cond: lt, value: 50}]}
+  services:A->U: []
+  services:U->E:
+    - {id: H-SV-02, text_fa: "پاسخگویی به درخواستها کند است.", signals: [{ref: G1, cond: lt, value: 50}]}
+default_hypothesis: {id: H-GEN-00, text_fa: "علت مشخص نیست؛ ممیزی میدانی هدفمند لازم است.", signals: []}
+stop_rules:
+  A_ok_U_low: ["اگر شاخص استفاده پس از ۸ هفته حداقل ۱۵٪ افزایش نیافت، بسته مداخله بازنگری شود."]
+  U_ok_E_low: ["اگر پس از ۸ هفته شاخص تجربه بهبود نیافت یا شکایات امنیتی افزایش یافت، توقف و علتیابی مجدد."]
+  C_ok_A_low: ["اگر سهم جمعیت در دسترس پس از اجرا کمتر از ۱۰ امتیاز افزایش یافت، طرح بازبینی شود."]
+  C_low_A_low: ["هیچ مرحله سرمایهگذاری بعدی بدون ارزیابی مرحله اول با گروه مقایسه آغاز نشود."]
+  E_ok_O_low: ["اگر پس از دو دوره پیامد تغییری نکرد، فرضیه سازوکار بازبینی شود."]

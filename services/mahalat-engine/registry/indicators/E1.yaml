@@ -1,0 +1,31 @@
+id: E1
+capital: E
+role: context
+chain_link: null
+domain: economy
+name_fa: رفاه/درآمد پروکسی
+name_en: welfare_proxy
+unit: rent_equiv_toman_per_m2
+direction: positive
+standardization: city_percentile
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: proxy
+  connector: listings_upload
+  sla_days: 30
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: میانه اجاره معادل هر متر مربع از آگهیها؛ استانداردسازی فقط پس از freeze-bounds
+  شهری.

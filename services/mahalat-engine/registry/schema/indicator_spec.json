@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IndicatorSpec",
+  "type": "object",
+  "required": [
+    "id",
+    "capital",
+    "role",
+    "name_fa",
+    "direction",
+    "unit",
+    "method_version",
+    "status",
+    "sources",
+    "tier_max_without_field",
+    "chain_link",
+    "allowed_null_reasons"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[HSEPNCGR][1-5]$"
+    },
+    "capital": {
+      "enum": [
+        "H",
+        "S",
+        "E",
+        "P",
+        "N",
+        "C",
+        "G",
+        "R"
+      ]
+    },
+    "role": {
+      "enum": [
+        "capacity",
+        "access",
+        "use",
+        "experience",
+        "outcome",
+        "conversion",
+        "context"
+      ]
+    },
+    "chain_link": {
+      "enum": [
+        "C",
+        "A",
+        "U",
+        "E",
+        "O",
+        null
+      ]
+    },
+    "direction": {
+      "enum": [
+        "positive",
+        "negative"
+      ]
+    },
+    "status": {
+      "enum": [
+        "implemented",
+        "proxy",
+        "planned",
+        "unmeasured"
+      ]
+    },
+    "tier_max_without_field": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "stream",
+          "connector",
+          "sla_days"
+        ]
+      }
+    },
+    "standardization": {
+      "enum": [
+        "city_percentile",
+        "absolute",
+        "none"
+      ]
+    },
+    "method_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    }
+  },
+  "additionalProperties": true
+}

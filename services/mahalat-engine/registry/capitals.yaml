@@ -1,0 +1,10 @@
+capitals:
+  H: {name_fa: سرمایه انسانی}
+  S: {name_fa: سرمایه اجتماعی, flag_if_unsurveyed: low_social_validity}
+  E: {name_fa: سرمایه اقتصادی}
+  P: {name_fa: سرمایه کالبدی}
+  N: {name_fa: سرمایه طبیعی}
+  C: {name_fa: سرمایه فرهنگی}
+  G: {name_fa: سرمایه نهادی/حکمرانی}
+  R: {name_fa: سرمایه شبکه‌ای}
+min_valid_indicators_for_capital_score: 3

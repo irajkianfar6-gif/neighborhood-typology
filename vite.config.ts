@@ -35,7 +35,10 @@ export default defineConfig(({mode}) => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits;
       // otherwise ignore noisy dirs (desktop DB/logs and build output) to avoid reload storms.
-      watch: process.env.DISABLE_HMR === 'true' ? null : { ignored: ['**/.freebuff/**', '**/dist/**'] },
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : { ignored: ['**/.freebuff/**', '**/dist/**', '**/services/mahalat-engine/data/**'] },
       proxy: {
         // Backend سینک مرکز آمار (داده‌های سنگین: LFS / سرشماری خرد)
         '/api/sci': {
@@ -81,6 +84,12 @@ export default defineConfig(({mode}) => {
         '/api/ai': {
           target: apiProxyTarget,
           changeOrigin: true,
+        },
+        // موتور تحلیلی رصدخانه محلات (سرویس پایتون NeighborScope)
+        '/mahat': {
+          target: env.ARA_MAHALAT_PROXY_TARGET || 'http://127.0.0.1:8010',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/mahat/, ''),
         },
       },
     },

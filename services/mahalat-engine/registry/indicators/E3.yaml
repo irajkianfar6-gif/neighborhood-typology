@@ -1,0 +1,30 @@
+id: E3
+capital: E
+role: outcome
+chain_link: O
+domain: employment
+name_fa: اشتغال محلی
+name_en: local_jobs
+unit: index
+direction: positive
+standardization: city_percentile
+status: planned
+method_version: '1.0'
+tier_max_without_field: 1
+sources:
+- stream: admin
+  connector: admin_values
+  sla_days: 365
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: ثبت اصناف؛ ورود از admin_values.

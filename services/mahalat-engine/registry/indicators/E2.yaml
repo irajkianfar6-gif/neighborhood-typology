@@ -1,0 +1,30 @@
+id: E2
+capital: E
+role: capacity
+chain_link: C
+domain: economy
+name_fa: پویایی کسبوکار (تراکم)
+name_en: business_density
+unit: businesses_per_ha
+direction: positive
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: network_model
+  connector: overpass
+  sla_days: 90
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: تراکم POI تجاری OSM؛ پوشش OSM در ایران ناقص است.

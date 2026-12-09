@@ -1,0 +1,9 @@
+# nscope batch --hoods hoods.yaml --period 2027Q1 --citywide
+- name: هرندی
+  boundary: data/boundaries/harandi.geojson
+  aliases: [محله هرندی]
+  uploads:
+    survey: data/uploads/harandi_survey.csv
+    complaints: data/uploads/region12_complaints.csv
+- name: نارمک
+  boundary: data/boundaries/narmak.geojson

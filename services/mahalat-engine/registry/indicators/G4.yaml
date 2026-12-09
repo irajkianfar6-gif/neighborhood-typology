@@ -1,0 +1,30 @@
+id: G4
+capital: G
+role: outcome
+chain_link: O
+domain: governance
+name_fa: پروژههای تکمیلشده
+name_en: completed_projects
+unit: share_completed
+direction: positive
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: ai_extraction
+  connector: projects_upload
+  sla_days: 365
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: سهم پروژههای تکمیلشده از کل پروژههای مستند.

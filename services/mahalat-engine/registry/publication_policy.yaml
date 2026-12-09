@@ -1,0 +1,19 @@
+publication_policy_v0_4:
+  min_direct_n_group_public: 50
+  min_direct_n_group_managerial: 30
+  min_hex_population_display: 100
+  suppress_if_ci_width_gt: 40
+  never_public:
+    - raw_complaint_points
+    - insecurity_points_q4a
+    - disability_breakdowns
+    - T_values
+    - neighborhood_rankings
+  public_framing: solution_oriented
+  require_uncertainty_display: true
+  require_allowed_use_block: true
+access_levels:
+  1: {name_fa: عمومی, audience: شهروندان}
+  2: {name_fa: مشارکتی, audience: دفتر تسهیلگری و شورایاری}
+  3: {name_fa: مدیریتی, audience: معاونت برنامه‌ریزی منطقه}
+  4: {name_fa: تحلیلی, audience: تیم داده}

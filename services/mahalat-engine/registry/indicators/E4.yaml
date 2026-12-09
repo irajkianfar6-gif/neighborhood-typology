@@ -1,0 +1,31 @@
+id: E4
+capital: E
+role: access
+chain_link: A
+domain: housing
+name_fa: بار هزینه مسکن
+name_en: housing_burden
+unit: rent_to_income
+direction: negative
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: proxy
+  connector: listings_upload
+  sla_days: 30
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: اجاره معادل واحد ۷۵ متری ÷ درآمد ماهانه پروکسی. آگهی قیمت پیشنهادی است نه
+  معامله.

@@ -400,6 +400,34 @@
 .nvo .obs-map-tip strong { color: var(--p); font-size: 11px; }
 .nvo .city-quick button.on { background: var(--p); border-color: var(--p); color: #fff; }
 
+/* --------------------------------------------- اتصال به موتور تحلیلی (وضعیت) */
+.nvo .eng-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #9aa5ae; }
+.nvo .eng-dot.ok { background: #7fe0b0; box-shadow: 0 0 0 3px rgba(127, 224, 176, 0.25); }
+.nvo .eng-dot.off { background: #e0797c; box-shadow: 0 0 0 3px rgba(224, 121, 124, 0.25); }
+.nvo .eng-banner {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px;
+  border: 1px solid #ecd3a8; background: #fbf3e6; color: var(--warn); border-radius: 8px; padding: 6px 8px; margin-bottom: 10px;
+}
+.nvo .eng-banner.err { border-color: #e2b4b4; background: #f8e7e7; color: var(--bad); }
+.nvo .src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 10px 0; }
+.nvo .src-item { display: flex; align-items: center; gap: 5px; font-size: 11px; border: 1px solid var(--line); border-radius: 7px; padding: 4px 6px; color: var(--muted); }
+.nvo .src-item .dot { width: 6px; height: 6px; border-radius: 50%; background: #c3ccd2; flex-shrink: 0; }
+.nvo .src-item.ok { border-color: #b6ddc6; color: var(--ok); }
+.nvo .src-item.ok .dot { background: var(--ok); }
+.nvo .src-item.bad { border-color: #e2b4b4; color: var(--bad); }
+.nvo .src-item.bad .dot { background: var(--bad); }
+.nvo .src-item.wait .dot { background: var(--a); }
+.nvo .upl-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; border-bottom: 1px dashed var(--line); padding: 4px 0; font-size: 12px; }
+.nvo .icon-file { margin: 0; cursor: pointer; color: var(--p); border: 1px solid var(--line); border-radius: 7px; padding: 4px 7px; display: inline-flex; }
+.nvo .icon-file:hover { border-color: var(--p2); background: #eef5f0; }
+.nvo .stages { display: flex; gap: 4px; margin-top: 6px; font-size: 10px; color: #8795a1; }
+.nvo .stages span { flex: 1; text-align: center; border-radius: 5px; background: #f1f4f6; padding: 2px 0; }
+.nvo .stages span.on { background: #e7f4ec; color: var(--p); font-weight: 700; }
+.nvo .empty { border: 1px dashed var(--line); border-radius: 8px; padding: 10px; text-align: center; color: var(--muted); font-size: 12px; margin: 6px 0; }
+.nvo .kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 8px; font-size: 12px; margin-top: 6px; }
+.nvo .kv span:nth-child(odd) { color: var(--muted); }
+.nvo .spin { animation: nvo-spin 0.9s linear infinite; }
+
 @media (max-width: 821px) {
   .nvo .obs-map-tools { width: 160px; font-size: 9px; }
   .nvo .obs-map-search { width: 230px; }

@@ -18,6 +18,7 @@ export interface SelectedNeighborhood {
   quality: 'authoritative' | 'confirmed_osm' | 'provisional' | 'unknown';
   areaKm2: number | null;
   center: { lat: number; lng: number } | null;
+  geometry: Record<string, unknown>;
 }
 
 interface Props {
@@ -97,6 +98,7 @@ export default function ObservatoryMap({ drawing, points, selectedName, city, on
       quality: qualityOf(feature),
       areaKm2: feature.properties.area_km2 ?? null,
       center: centerOf(feature),
+      geometry: feature.geometry,
     };
     setSelected(value);
     onSelectRef.current(value);

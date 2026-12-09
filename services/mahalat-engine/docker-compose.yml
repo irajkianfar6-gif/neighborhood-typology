@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./data:/work/data"]
+  # فاز ۱: پایگاه PostGIS (طرح در db/schema_postgres.sql). فاز ۰ با SQLite کار می‌کند.
+  db:
+    image: postgis/postgis:16-3.4
+    profiles: ["postgis"]
+    environment:
+      POSTGRES_DB: neighborscope
+      POSTGRES_USER: nscope
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    ports: ["5432:5432"]
+volumes: { pgdata: {} }

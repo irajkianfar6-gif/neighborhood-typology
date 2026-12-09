@@ -1,0 +1,30 @@
+id: C3
+capital: C
+role: context
+chain_link: null
+domain: culture
+name_fa: تنوع
+name_en: diversity
+unit: simpson_0_1
+direction: positive
+standardization: absolute
+status: proxy
+method_version: '1.1'
+tier_max_without_field: 1
+sources:
+- stream: official_stat
+  connector: census_upload
+  sla_days: 1825
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: شاخص تنوع سیمپسون روی ستونهای div_* سرشماری.

@@ -1,0 +1,30 @@
+id: R1
+capital: R
+role: capacity
+chain_link: C
+domain: digital
+name_fa: اتصال دیجیتال
+name_en: digital
+unit: download_mbps
+direction: positive
+standardization: absolute
+status: implemented
+method_version: '1.1'
+tier_max_without_field: 2
+sources:
+- stream: open_data
+  connector: ookla
+  sla_days: 120
+allowed_null_reasons:
+- no_data
+- insufficient_coverage
+- source_unavailable
+- upload_required
+- reference_bounds_missing
+- computation_error
+- not_implemented
+- field_survey_required
+- survey_n_below_min
+- too_few_records
+public_sensitive: false
+notes_fa: میانگین وزنی (تعداد تست) سرعت دانلود کاشیهای Ookla Open Data.

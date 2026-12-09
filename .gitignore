@@ -47,3 +47,10 @@ Thumbs.db
 
 # python venv used for kernel tests (shapely/rasterio)
 .venv-py/
+# python venv و دادهٔ اجرای موتور تحلیلی رصدخانه (بازسازی: scripts/run_mahalat_engine.sh)
+.venv-mahalat/
+services/mahalat-engine/data/
+
+# باندل و دادهٔ تولیدشدهٔ انتشار Sites (بازسازی: node scripts/build_sites_analysis_data.mjs && node scripts/build_sites_worker.mjs)
+deploy/sites/analysis-data.json
+deploy/sites/worker.bundle.js

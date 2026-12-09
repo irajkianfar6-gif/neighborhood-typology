@@ -1,0 +1,39 @@
+# پیمایش ۱۵ گویهای (گام چهارم سند). مقیاس لیکرت ۱ تا ۵ مگر خلاف آن ذکر شود.
+version: "1.0"
+min_n: 30
+min_n_group: 50
+likert: {min: 1, max: 5}
+items:
+  q1:  {type: likert, text_fa: "بیشتر مردم این محله قابل اعتمادند."}
+  q2:  {type: likert, text_fa: "به نهادهای محلی (شورایاری، شهرداری ناحیه) اعتماد دارم."}
+  q3:  {type: likert, text_fa: "در شرایط اضطراری میتوانم از همسایهها کمک بگیرم."}
+  q4:  {type: likert, text_fa: "احساس میکنم به این محله تعلق دارم."}
+  q5:  {type: likert, text_fa: "دوست دارم ۵ سال آینده هم در این محله زندگی کنم."}
+  q6:  {type: binary, text_fa: "در ۶ ماه گذشته در جلسه یا فعالیت محلی شرکت کردهام. (۰/۱)"}
+  q7:  {type: likert, text_fa: "پیادهروی شبانه در محله برایم امن است."}
+  q8:  {type: likert, text_fa: "حضور روزانه در پارک محله برایم امن است."}
+  q9:  {type: days7,  text_fa: "در هفته چند روز به فضای سبز محله میروید؟ (۰ تا ۷)"}
+  q10: {type: likert, text_fa: "از کیفیت فضای سبز محله راضیام."}
+  q11: {type: binary, text_fa: "هر هفته از حملونقل عمومی استفاده میکنم. (۰/۱)"}
+  q12: {type: likert, text_fa: "از کیفیت حملونقل عمومی راضیام."}
+  q13: {type: likert, reverse: true, text_fa: "نگرانم مجبور شوم از این محله بروم (هزینه/تخلیه)."}
+  q14: {type: likert, text_fa: "از کیفیت مسکن خود راضیام."}
+  q15: {type: likert, text_fa: "سلامت عمومی خود را خوب ارزیابی میکنم."}
+indicators:
+  S1: {items: [q1, q2]}
+  S2: {items: [q6]}
+  S3: {items: [q3]}
+  S4: {items: [q4, q5]}
+  S5: {items: [q7, q8]}
+  C5: {items: [q6], filter: {age_lt: 30}}
+aux:
+  green_use: {items: [q9], name_fa: "استفاده از فضای سبز"}
+  green_experience: {items: [q10], name_fa: "تجربه فضای سبز"}
+  transit_use: {items: [q11], name_fa: "استفاده از حملونقل عمومی"}
+  transit_experience: {items: [q12], name_fa: "تجربه حملونقل عمومی"}
+  housing_tenure_security: {items: [q13], name_fa: "امنیت تصرف مسکن"}
+  housing_experience: {items: [q14], name_fa: "رضایت از مسکن"}
+  health_selfrated: {items: [q15], name_fa: "سلامت خودگزارشی"}
+groups:
+  gender: {column: gender, values: {female: [f, female, زن, "2"], male: [m, male, مرد, "1"]}}
+  age: {column: age, split_at: 30, labels: [under_30, over_30]}
