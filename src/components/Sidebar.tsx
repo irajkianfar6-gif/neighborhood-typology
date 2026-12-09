@@ -23,7 +23,8 @@ import {
   Search,
   CornerDownLeft,
   Brain,
-  Bot
+  Bot,
+  Telescope
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -55,6 +56,7 @@ const menuCategories = [
       { id: 'dashboard', label: 'اتاق وضعیت ملی', icon: LayoutGrid },
       { id: 'scenario-builder', label: 'سناریوساز', icon: Cpu },
       { id: 'neighborhood-typology', label: 'گونه‌شناسی محلات', icon: Layers },
+      { id: 'neighborhood-observatory', label: 'رصدخانه محلات', icon: Telescope },
       { id: 'decision-support', label: 'تصمیم‌یار جامع محله', icon: Brain },
       { id: 'agentic-framework', label: 'فریمورک ایجنتیک (عامل‌ها)', icon: Bot },
       { id: 'kernel-core', label: 'هستهٔ محاسبات (kernel)', icon: Boxes },

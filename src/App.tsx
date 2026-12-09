@@ -27,6 +27,7 @@ const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
 const ScenarioBuilderPage = lazy(() => import('./components/ScenarioBuilderPage'));
 const ProjectPrioritizationEnginePage = lazy(() => import('./components/ProjectPrioritizationEnginePage'));
 const NeighborhoodTypologyPage = lazy(() => import('./components/NeighborhoodTypologyPage'));
+const NeighborhoodObservatoryPage = lazy(() => import('./components/NeighborhoodObservatoryPage'));
 const DecisionSupportPage = lazy(() => import('./components/DecisionSupportPage'));
 const KernelCorePage = lazy(() => import('./components/KernelCorePage'));
 const AgenticFrameworkPage = lazy(() => import('./components/AgenticFrameworkPage'));
@@ -377,6 +378,14 @@ export default function App() {
               <div id="tab-neighborhood-typology" className="w-full animate-fade-in">
                 <Suspense fallback={<PageFallback />}>
                   <NeighborhoodTypologyPage onOpenGeoportal={handleOpenGeoportal} />
+                </Suspense>
+              </div>
+            )}
+
+            {currentTab === 'neighborhood-observatory' && (
+              <div id="tab-neighborhood-observatory" className="w-full h-[calc(100vh-9rem)] min-h-[620px] animate-fade-in">
+                <Suspense fallback={<PageFallback />}>
+                  <NeighborhoodObservatoryPage />
                 </Suspense>
               </div>
             )}

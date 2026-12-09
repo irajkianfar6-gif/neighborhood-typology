@@ -1,0 +1,407 @@
+/* ==========================================================================
+   رصدخانه محلات — استایل اختصاصی صفحه
+   برگرفته از پیش‌نمایش v0.7 و هم‌رنگ با نظام طراحی «آرا» (سبز برند + برنز مُهر)
+   همهٔ قواعد زیر .nvo محدود شده‌اند تا با بقیهٔ اپ تداخل نکنند.
+   ========================================================================== */
+.nvo {
+  --p: #1d5940;
+  --p2: #2c8156;
+  --a: #c9a227;
+  --bg: #f6f9f7;
+  --card: #ffffff;
+  --line: #e3eae5;
+  --txt: #1f332b;
+  --muted: #557064;
+  --ok: #0e7a5c;
+  --warn: #b26d05;
+  --bad: #b03a3e;
+  --font: inherit;
+  direction: rtl;
+  text-align: right;
+  color: var(--txt);
+  background: var(--bg);
+  font-size: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(20, 35, 29, 0.05), 0 2px 8px rgba(20, 35, 29, 0.05);
+}
+.nvo *,
+.nvo *::before,
+.nvo *::after { box-sizing: border-box; }
+
+.nvo .top {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: linear-gradient(90deg, #1d5940, #236b48 55%, #12402d);
+  color: #fff;
+  flex-shrink: 0;
+}
+.nvo .brand { font-weight: 800; font-size: 16px; letter-spacing: -0.2px; }
+.nvo .logo { color: var(--a); margin-left: 6px; }
+.nvo .top-meta { display: flex; gap: 10px; align-items: center; }
+.nvo .badge {
+  background: var(--a);
+  color: #2b2100;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nvo .badge:empty { display: none; }
+.nvo .top .muted { color: #d7e6dd; font-size: 12px; }
+
+.nvo .layout { display: flex; flex: 1; min-height: 0; }
+
+.nvo .side {
+  width: 440px;
+  min-width: 360px;
+  max-width: 52vw;
+  overflow: auto;
+  background: var(--card);
+  border-left: 1px solid var(--line);
+  padding: 12px 16px 30px;
+}
+.nvo .mapwrap { flex: 1; position: relative; min-width: 0; }
+.nvo #map { position: absolute; inset: 0; background: #eef3ef; overflow: hidden; }
+
+.nvo .steps { display: flex; gap: 4px; margin-bottom: 12px; }
+.nvo .step {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: #f8fbf9;
+  padding: 8px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--muted);
+  font-size: 12px;
+  transition: all 0.15s;
+}
+.nvo .step:hover { border-color: var(--p2); }
+.nvo .step.active { background: var(--p); color: #fff; border-color: var(--p); font-weight: 700; }
+.nvo .step.done { color: var(--p); border-color: var(--p2); }
+
+.nvo h2 { font-size: 17px; margin: 6px 0 12px; color: var(--p); font-weight: 800; }
+.nvo h3 { font-size: 14px; margin: 14px 0 8px; color: var(--p); font-weight: 700; }
+.nvo label { display: block; margin: 8px 0; color: var(--muted); font-size: 13px; }
+.nvo input,
+.nvo select,
+.nvo textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: var(--txt);
+}
+.nvo input:focus,
+.nvo select:focus,
+.nvo textarea:focus { outline: none; border-color: var(--p2); box-shadow: 0 0 0 3px rgba(44, 129, 86, 0.12); }
+.nvo label.check { display: flex; gap: 8px; align-items: center; color: var(--txt); }
+.nvo label.check input { width: auto; margin: 0; }
+.nvo .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.nvo .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.nvo .btn {
+  border: 1px solid var(--p2);
+  background: #fff;
+  color: var(--p);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.nvo .btn:hover { background: #eef5f0; }
+.nvo .btn.primary { background: var(--p); color: #fff; border-color: var(--p); }
+.nvo .btn.primary:hover { background: var(--p2); }
+.nvo .btn.ghost { border-color: var(--line); color: var(--muted); }
+.nvo .btn.small { padding: 4px 10px; font-size: 12px; }
+.nvo .btn.wide { width: 100%; margin-top: 12px; }
+.nvo .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.nvo .hint { color: var(--muted); font-size: 12px; line-height: 1.9; }
+.nvo .hidden { display: none !important; }
+
+.nvo .cards { display: flex; flex-direction: column; gap: 8px; }
+.nvo .cand { border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; transition: all 0.15s; }
+.nvo .cand:hover { border-color: var(--p2); background: #fbfdfc; }
+.nvo .cand.sel { border-color: var(--a); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.2); }
+.nvo .cand .t { font-weight: 700; }
+.nvo .cand .m { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.nvo .warn { color: var(--warn); font-size: 12px; margin-top: 4px; }
+
+.nvo .draw-box { border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 12px; }
+.nvo .file input { border: none; padding: 4px 0; }
+.nvo .summary {
+  background: #f6f9fb;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--txt);
+}
+.nvo .summary:empty { display: none; }
+.nvo .keys { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 10px 0; }
+.nvo .keys summary { cursor: pointer; color: var(--p); font-weight: 600; }
+.nvo .keyrow { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+.nvo .keyrow span { font-size: 12px; color: var(--muted); direction: ltr; text-align: left; }
+
+.nvo .status { margin-top: 10px; font-size: 13px; }
+.nvo .status .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.nvo .status .bar i { display: block; height: 100%; background: var(--a); transition: width 0.4s; }
+.nvo .err { color: var(--bad); white-space: pre-wrap; }
+.nvo .okmsg { color: var(--ok); }
+
+.nvo .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nvo .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.nvo .seg button {
+  border: none;
+  background: #fff;
+  padding: 5px 12px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+.nvo .seg button.on { background: var(--p); color: #fff; font-weight: 700; }
+
+.nvo .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; border-bottom: 1px solid var(--line); }
+.nvo .tabs button {
+  border: none;
+  background: none;
+  padding: 7px 9px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+}
+.nvo .tabs button.on { color: var(--p); border-bottom-color: var(--a); font-weight: 700; }
+
+.nvo .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.nvo .kpi { background: #f6f9fb; border-radius: 10px; padding: 10px; }
+.nvo .kpi .k { color: var(--muted); font-size: 12px; }
+.nvo .kpi .v { font-size: 22px; font-weight: 800; color: var(--p); }
+.nvo .kpi .s { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.nvo .prof { margin-top: 12px; }
+.nvo .prow { display: grid; grid-template-columns: 110px 1fr 58px; gap: 8px; align-items: center; margin: 7px 0; font-size: 13px; }
+.nvo .track { position: relative; height: 14px; background: #edf1f4; border-radius: 7px; }
+.nvo .track .ci { position: absolute; top: 5px; height: 4px; background: #9fb6c4; border-radius: 2px; }
+.nvo .track .pt {
+  position: absolute;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  margin-right: -6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.nvo .bandtag { font-size: 11px; color: var(--muted); }
+
+.nvo table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.nvo th,
+.nvo td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: right; vertical-align: top; }
+.nvo th { color: var(--muted); font-weight: 600; background: #fafbfc; }
+.nvo td.sc { text-align: center; font-weight: 600; border-radius: 4px; }
+.nvo .tier { display: inline-block; border-radius: 8px; padding: 0 7px; font-size: 11px; color: #fff; }
+.nvo .t0 { background: #9aa5ae; }
+.nvo .t1 { background: var(--warn); }
+.nvo .t2 { background: var(--ok); }
+.nvo .st { font-size: 11px; border-radius: 6px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+
+.nvo .item { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin: 7px 0; }
+.nvo .item .t { font-weight: 600; }
+.nvo .item .m { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.nvo .item ul { margin: 4px 0; padding-right: 18px; }
+.nvo .verdict { padding: 8px 10px; border-radius: 8px; margin: 6px 0; font-size: 13px; }
+.nvo .v-pass { background: #e7f4ec; }
+.nvo .v-block { background: #f8e7e7; }
+.nvo .v-not_run,
+.nvo .v-revise { background: #fbf3e6; }
+
+.nvo .downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.nvo .downloads a { font-size: 12px; text-decoration: none; }
+
+.nvo .map-ctl {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14);
+  width: 230px;
+  z-index: 2;
+}
+.nvo .map-ctl label { margin: 0; }
+.nvo .legend { margin-top: 6px; font-size: 11px; }
+.nvo .legend .ramp { height: 10px; border-radius: 5px; background: linear-gradient(to left, #b03a3e, #e9c46a, #0e7a5c); }
+.nvo .legend .lbl { display: flex; justify-content: space-between; color: var(--muted); }
+.nvo .map-note {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.nvo .map-note span {
+  background: rgba(29, 89, 64, 0.9);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  display: inline-block;
+}
+.nvo svg.fallback { width: 100%; height: 100%; display: block; }
+
+.nvo .alert { border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: 13px; }
+.nvo .alert.high { background: #f8e7e7; border: 1px solid #e2b4b4; }
+.nvo .alert.medium { background: #fbf3e6; border: 1px solid #ecd3a8; }
+.nvo .alert.info { background: #eef5f8; border: 1px solid #cfe0ea; }
+.nvo .rule { font-size: 12px; color: var(--bad); margin-top: 4px; }
+.nvo .rule.rv { color: var(--warn); }
+.nvo .form { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+.nvo .form textarea { min-height: 60px; }
+.nvo .mini { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.nvo .mini button { font-size: 11px; padding: 2px 8px; }
+.nvo svg.hist { width: 100%; height: 120px; background: #f6f9fb; border-radius: 8px; }
+.nvo .bundle { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 8px 0; }
+.nvo .bundle summary { cursor: pointer; font-weight: 600; }
+.nvo .bundle-list { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; max-height: 300px; overflow: auto; }
+.nvo .brow { display: grid; grid-template-columns: 1fr auto; gap: 4px; border-bottom: 1px dashed var(--line); padding: 4px 0; font-size: 12px; }
+.nvo .brow .nm { font-family: ui-monospace, Consolas, monospace; direction: ltr; text-align: right; color: #6b7a86; font-size: 11px; }
+.nvo .chip { display: inline-block; background: #eef3f6; border-radius: 6px; padding: 0 5px; margin: 1px; font-size: 10px; }
+.nvo .bst { font-size: 11px; }
+.nvo .bst.ok { color: var(--ok); }
+.nvo .bst.err { color: var(--bad); }
+.nvo .bst.none { color: #8795a1; }
+.nvo .chk { display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.nvo .chk .s-ok { color: var(--ok); }
+.nvo .chk .s-warn { color: var(--warn); }
+.nvo .chk .s-fail { color: var(--bad); }
+.nvo .chk .s-skip { color: #8795a1; }
+.nvo .curve { width: 100%; height: 140px; background: #f6f9fb; border-radius: 8px; }
+
+@media (max-width: 821px) {
+  .nvo .layout { flex-direction: column-reverse; }
+  .nvo .side { width: 100%; max-width: none; height: 55%; border-left: none; border-top: 1px solid var(--line); }
+  .nvo .mapwrap { height: 45%; min-height: 260px; }
+}
+
+/* ---------------------------------------------------------- نقشهٔ مکانی واقعی */
+.nvo .obs-map { position: relative; width: 100%; height: 100%; }
+.nvo .obs-map-canvas { position: absolute; inset: 0; background: #eef3ef; z-index: 0; }
+.nvo .obs-map .leaflet-container { font-family: inherit; background: #eef3ef; }
+.nvo .obs-map .leaflet-control-attribution { font-size: 9px; }
+
+.nvo .obs-map-search {
+  position: absolute; top: 10px; right: 10px; width: 268px; max-width: calc(100% - 20px);
+  background: rgba(255, 255, 255, 0.97); border: 1px solid var(--line); border-radius: 10px;
+  padding: 7px; box-shadow: 0 2px 10px rgba(18, 64, 45, 0.14); z-index: 1200;
+}
+.nvo .obs-map-search .search-row { display: flex; align-items: center; gap: 6px; color: var(--p); }
+.nvo .obs-map-search input {
+  margin: 0; border: none; padding: 4px 0; font-size: 12px; background: transparent; color: var(--ink);
+  box-shadow: none; outline: none;
+}
+.nvo .obs-map-search input:focus { outline: none; }
+.nvo .obs-map-search .search-list { list-style: none; margin: 4px 0 0; padding: 0; max-height: 190px; overflow: auto; border-top: 1px solid var(--line); }
+.nvo .obs-map-search .search-list button {
+  display: flex; justify-content: space-between; gap: 6px; width: 100%; border: none; background: transparent;
+  font-family: inherit; font-size: 11px; padding: 5px 4px; cursor: pointer; color: #23463a; text-align: right;
+}
+.nvo .obs-map-search .search-list button:hover { background: #eef6f1; }
+.nvo .obs-map-search .search-list .nm { font-weight: 700; }
+.nvo .obs-map-search .search-list .ct { color: #7a8a83; }
+.nvo .obs-map-search .city-chips { display: flex; gap: 3px; margin-top: 6px; }
+.nvo .obs-map-search .city-chips button {
+  flex: 1; border: 1px solid var(--line); background: #f7faf8; color: #55705f; font-family: inherit;
+  font-size: 10px; font-weight: 700; padding: 3px 2px; border-radius: 6px; cursor: pointer;
+}
+.nvo .obs-map-search .city-chips button.on { background: var(--p); border-color: var(--p); color: #fff; }
+
+.nvo .obs-map-tools {
+  position: absolute; top: 10px; left: 10px; width: 196px; background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; z-index: 1200;
+  box-shadow: 0 2px 10px rgba(18, 64, 45, 0.14); font-size: 10px; color: #4d6157;
+}
+.nvo .obs-map-tools .tools-title { display: flex; align-items: center; gap: 4px; font-weight: 800; color: var(--p); margin-bottom: 5px; }
+.nvo .obs-map-tools .layer-row { display: flex; align-items: center; gap: 5px; margin: 3px 0; font-size: 10px; color: #4d6157; }
+.nvo .obs-map-tools .layer-row input { width: auto; margin: 0; accent-color: var(--p); }
+.nvo .obs-map-tools .quality-legend { display: flex; flex-direction: column; gap: 3px; margin: 6px 0; border-top: 1px dashed var(--line); padding-top: 5px; }
+.nvo .obs-map-tools .quality-legend span { display: flex; align-items: center; gap: 5px; font-size: 9px; }
+.nvo .obs-map-tools .quality-legend i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid; display: inline-block; }
+.nvo .obs-map-tools .reset-view {
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: #f7faf8;
+  border-radius: 6px; padding: 3px 7px; font-family: inherit; font-size: 9px; color: #4d6157; cursor: pointer;
+}
+.nvo .obs-map-tools .reset-view:hover { border-color: var(--p2); color: var(--p); }
+
+.nvo .obs-map-draw {
+  position: absolute; bottom: 44px; right: 10px; display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(29, 89, 64, 0.94); color: #fff; font-size: 11px; padding: 5px 10px; border-radius: 10px; z-index: 1200;
+}
+.nvo .obs-map-selected {
+  position: absolute; bottom: 44px; left: 10px; max-width: 300px; display: flex; flex-direction: column; gap: 2px;
+  background: rgba(255, 255, 255, 0.97); border: 1px solid var(--line); border-right: 3px solid var(--a);
+  border-radius: 9px; padding: 7px 10px; font-size: 10px; color: #4d6157; z-index: 1200;
+  box-shadow: 0 2px 8px rgba(18, 64, 45, 0.13);
+}
+.nvo .obs-map-selected strong { color: var(--p); font-size: 12px; }
+.nvo .obs-map-selected .close { position: absolute; top: 4px; left: 4px; border: none; background: transparent; color: #8a9a92; cursor: pointer; padding: 2px; }
+.nvo .obs-map-coords {
+  position: absolute; top: 122px; right: 10px; background: rgba(29, 89, 64, 0.85); color: #fff;
+  font-family: ui-monospace, Consolas, monospace; font-size: 9px; padding: 2px 6px; border-radius: 6px; z-index: 1200;
+}
+.nvo .obs-map-status {
+  position: absolute; top: 50%; right: 50%; transform: translate(50%, -50%); display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px;
+  font-size: 11px; color: var(--p); z-index: 1200; box-shadow: 0 2px 10px rgba(18, 64, 45, 0.14);
+}
+.nvo .obs-map-status.err { color: var(--bad); border-color: #e2b4b4; }
+.nvo .obs-map-status .spin { animation: nvo-spin 0.9s linear infinite; }
+@keyframes nvo-spin { to { transform: rotate(360deg); } }
+.nvo .obs-map-city-hint {
+  position: absolute; bottom: 10px; right: 10px; background: rgba(255, 255, 255, 0.9); border: 1px solid var(--line);
+  border-radius: 6px; padding: 2px 7px; font-size: 9px; color: #6b7a86; z-index: 1200;
+}
+.nvo .obs-map-tooltip {
+  background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px;
+  box-shadow: 0 2px 8px rgba(18, 64, 45, 0.16); direction: rtl; font-family: inherit;
+}
+.nvo .obs-map-tooltip::before { border-top-color: rgba(255, 255, 255, 0.98); }
+.nvo .obs-map-tip { display: flex; flex-direction: column; gap: 1px; font-size: 10px; color: #4d6157; }
+.nvo .obs-map-tip strong { color: var(--p); font-size: 11px; }
+.nvo .city-quick button.on { background: var(--p); border-color: var(--p); color: #fff; }
+
+@media (max-width: 821px) {
+  .nvo .obs-map-tools { width: 160px; font-size: 9px; }
+  .nvo .obs-map-search { width: 230px; }
+  .nvo .obs-map-selected { display: none; }
+}
