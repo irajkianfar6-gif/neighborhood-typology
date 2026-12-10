@@ -5,15 +5,16 @@
  * خروجی مدل فقط پیشنهاد/تفسیر است و قبل از استفاده با طرح‌واره اعتبارسنجی می‌شود.
  */
 import { complete, providers } from './gateway';
-export interface LlmConfig { baseUrl: string; apiKey: string; model: string; version: string; timeoutMs: number; configured: boolean }
+export interface LlmConfig { baseUrl: string; apiKey: string; model: string; version: string; timeoutMs: number; configured: boolean; format?: 'anthropic' | 'openai' }
 
 export function llmConfig(env: NodeJS.ProcessEnv = process.env): LlmConfig {
   const apiKey = env.ARA_ANTHROPIC_API_KEY || '';
   const anyFallback = Boolean(env.ARA_AI_FALLBACK_API_KEY && env.ARA_AI_FALLBACK_BASE_URL && env.ARA_AI_FALLBACK_MODEL);
+  const format = env.ARA_ANTHROPIC_FORMAT === 'openai' ? 'openai' : 'anthropic';
   return {
     baseUrl: (env.ARA_ANTHROPIC_BASE_URL || 'https://api.justwoker.icu').replace(/\/+$/, ''),
     apiKey, model: env.ARA_LLM_MODEL || 'claude-opus-4-8', version: env.ARA_ANTHROPIC_VERSION || '2023-06-01',
-    timeoutMs: Number(env.ARA_ANTHROPIC_TIMEOUT_MS || 180_000), configured: Boolean(apiKey) || anyFallback,
+    timeoutMs: Number(env.ARA_ANTHROPIC_TIMEOUT_MS || 180_000), configured: Boolean(apiKey) || anyFallback, format,
   };
 }
 
@@ -29,7 +30,7 @@ type Fetch = typeof fetch;
  */
 export async function llmText(opts: { system: string; prompt: string; maxTokens?: number; temperature?: number }, deps: { fetch?: Fetch; config?: LlmConfig; retries?: number } = {}): Promise<{ text: string; model: string; usage?: unknown }> {
   if (deps.config && !deps.config.configured) throw new LlmError('AI_NOT_CONFIGURED', 'سرویس هوش مصنوعی پیکربندی نشده است.');
-  const list = deps.config ? [{ id: 'primary' as const, labelFa: 'سرویس اصلی', format: 'anthropic' as const, baseUrl: deps.config.baseUrl, apiKey: deps.config.apiKey, model: deps.config.model, version: deps.config.version, timeoutMs: deps.config.timeoutMs }] : providers();
+  const list = deps.config ? [{ id: 'primary' as const, labelFa: 'سرویس اصلی', format: (deps.config.format ?? 'anthropic') as 'anthropic' | 'openai', baseUrl: deps.config.baseUrl, apiKey: deps.config.apiKey, model: deps.config.model, version: deps.config.version, timeoutMs: deps.config.timeoutMs }] : providers();
   if (!list.length) throw new LlmError('AI_NOT_CONFIGURED', 'سرویس هوش مصنوعی پیکربندی نشده است.');
   const body = { system: opts.system, messages: [{ role: 'user', content: opts.prompt }], max_tokens: Math.min(opts.maxTokens ?? 4000, Number(process.env.ARA_ANTHROPIC_MAX_TOKENS || 8000)), temperature: opts.temperature ?? 0.2 };
   try {

@@ -25,7 +25,8 @@ const openMs = () => Math.max(1, Number(process.env.ARA_AI_CIRCUIT_SEC || 60)) *
 export function providers(env: NodeJS.ProcessEnv = process.env): Provider[] {
   const out: Provider[] = [];
   const timeoutMs = Number(env.ARA_ANTHROPIC_TIMEOUT_MS || 180_000);
-  if (env.ARA_ANTHROPIC_API_KEY) out.push({ id: 'primary', labelFa: 'سرویس اصلی', format: 'anthropic', baseUrl: (env.ARA_ANTHROPIC_BASE_URL || 'https://api.justwoker.icu').replace(/\/+$/, ''), apiKey: env.ARA_ANTHROPIC_API_KEY, model: env.ARA_LLM_MODEL || 'claude-opus-4-8', version: env.ARA_ANTHROPIC_VERSION || '2023-06-01', timeoutMs });
+  const primaryFormat = env.ARA_ANTHROPIC_FORMAT === 'openai' ? 'openai' : 'anthropic';
+  if (env.ARA_ANTHROPIC_API_KEY) out.push({ id: 'primary', labelFa: 'سرویس اصلی', format: primaryFormat, baseUrl: (env.ARA_ANTHROPIC_BASE_URL || 'https://api.justwoker.icu').replace(/\/+$/, ''), apiKey: env.ARA_ANTHROPIC_API_KEY, model: env.ARA_LLM_MODEL || 'claude-opus-4-8', version: env.ARA_ANTHROPIC_VERSION || '2023-06-01', timeoutMs });
   if (env.ARA_AI_FALLBACK_API_KEY && env.ARA_AI_FALLBACK_BASE_URL && env.ARA_AI_FALLBACK_MODEL) {
     out.push({ id: 'fallback', labelFa: 'سرویس پشتیبان', format: env.ARA_AI_FALLBACK_FORMAT === 'anthropic' ? 'anthropic' : 'openai', baseUrl: env.ARA_AI_FALLBACK_BASE_URL.replace(/\/+$/, ''), apiKey: env.ARA_AI_FALLBACK_API_KEY, model: env.ARA_AI_FALLBACK_MODEL, version: env.ARA_ANTHROPIC_VERSION || '2023-06-01', timeoutMs: Number(env.ARA_AI_FALLBACK_TIMEOUT_MS || timeoutMs) });
   }
@@ -65,7 +66,7 @@ function openaiRequest(p: Provider, body: MessagesBody) {
   const text = (c: unknown) => (typeof c === 'string' ? c : Array.isArray(c) ? (c as Array<{ type?: string; text?: string }>).filter((x) => x.type === 'text' || x.text).map((x) => x.text ?? '').join('\n') : '');
   return {
     url: `${p.baseUrl}/v1/chat/completions`, headers: { 'content-type': 'application/json', accept: 'application/json', authorization: `Bearer ${p.apiKey}` },
-    body: { model: p.model, max_tokens: body.max_tokens, temperature: body.temperature, stop: body.stop_sequences, messages: [...(sys ? [{ role: 'system', content: sys }] : []), ...msgs.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: text(m.content) }))] },
+    body: { model: p.model, max_tokens: Math.max(Number(body.max_tokens || 0), p.id === 'fallback' ? Number(process.env.ARA_AI_FALLBACK_MIN_TOKENS || 2048) : Number(process.env.ARA_AI_PRIMARY_MIN_TOKENS || 256)) || undefined, temperature: body.temperature, stop: body.stop_sequences, messages: [...(sys ? [{ role: 'system', content: sys }] : []), ...msgs.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: text(m.content) }))] },
   };
 }
 
